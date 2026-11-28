@@ -1,0 +1,9 @@
+# 파일별 책임 리뷰어. PR이 열리면 자동으로 리뷰 요청된다.
+# <...-id>를 실제 GitHub 아이디로 바꾼다. 마지막에 일치한 규칙이 우선한다.
+*                          @<kim-id> @<lee-id> @<park-id> @<choi-id>
+/src/utils/math_utils.py   @<lee-id>
+/src/utils/string_utils.py @<park-id>
+/src/utils/list_utils.py   @<choi-id>
+/src/utils/date_utils.py   @<kim-id>
+/docs/                     @<park-id> @<choi-id>
+/.github/                  @<kim-id>

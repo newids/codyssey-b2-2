@@ -1,0 +1,3 @@
+#!/bin/sh
+# 설치: git config core.hooksPath .githooks
+exec python3 -m tools.commit_lint --file "$1"
