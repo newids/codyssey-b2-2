@@ -1,0 +1,83 @@
+# git log --oneline --graph --all
+# 생성: 2026-12-08 20:19
+
+*   72bfad1 (HEAD -> feature/member1-submission-index, origin/main, origin/HEAD) Merge pull request #25 from newids/feature/member2-revert-day-first-format
+|\  
+| * 94394c2 docs: record revert scenario in troubleshooting log
+| * d06eb56 Revert "feat: add day first format function to date utils"
+|/  
+*   9a48cf7 (main) Merge pull request #24 from newids/feature/member2-date-utils
+|\  
+| * 35c474e feat: add day first format function to date utils
+| * 877755c feat: add days_between and is_weekend to date utils
+|/  
+*   1145c9f Merge pull request #22 from newids/feature/member1-string-utils-snake-case
+|\  
+| * ddda2ed (feature/member1-string-utils-snake-case) docs: record rename conflict resolution
+| *   08dd878 Merge remote-tracking branch 'origin/main' into feature/member1-string-utils-snake-case
+| |\  
+| |/  
+|/|   
+* |   606ac56 Merge pull request #23 from newids/feature/leader-rename-utils-package
+|\ \  
+| * | 708b3a2 refactor: rename utils package to toolkit
+|/ /  
+| * a22d5d9 feat: add snake_case to string utils
+|/  
+*   48dccfa Merge pull request #21 from newids/feature/member2-list-utils
+|\  
+| * e84b0a4 fix: remove duplicate check and stray typo in list utils
+| * efb20b2 fix: reject non positive size in chunk
+| * 66728f4 docs: record stash scenario in troubleshooting log
+| * 901fd6b feat: add chunk and unique to list utils
+* |   3a67afc Merge pull request #20 from newids/feature/member1-string-utils
+|\ \  
+| * | ae86a0a (feature/member1-string-utils) fix: reject max_len shorter than suffix in truncate
+| * | 63f70bf fix: reject max_len shorter than suffix in truncate
+| * | bc2520c docs: record reset soft scenario in troubleshooting log
+| * | 323d5c6 feat: add slugify and truncate to string utils
+|/ /  
+* |   78e715b Merge pull request #19 from newids/feature/leader-math-utils
+|\ \  
+| |/  
+|/|   
+| * 5be9e95 fix: raise ValueError when average receives empty input
+| * 20c93e8 (feature/leader-math-utils) docs: record history cleanup of math utils branch
+| * 01aa397 test: add math utils tests
+| * 127a245 feat: add clamp and average to math utils
+|/  
+*   d9883f6 (feature/member1-contributing-branch-commit) Merge pull request #18 from newids/feature/member2-conflict-log
+|\  
+| * 33349f7 docs: record branch naming conflict resolution
+|/  
+*   a3cad03 Merge pull request #17 from newids/feature/member2-contributing-pr-review
+|\  
+| *   db50fc2 docs: chaged 브랜치 네임, 형식, 버그수정
+| |\  
+| |/  
+|/|   
+* |   ae69308 Merge pull request #16 from newids/feature/member1-contributing-branch-commit
+|\ \  
+| * | c82884c docs: add branch naming and commit rules to contributing guide
+* | |   bca10ab Merge pull request #15 from newids/feature/leader-contributing-strategy
+|\ \ \  
+| |/ /  
+|/| |   
+| * | 666569e docs: add branch strategy and conflict flow to contributing guide
+| | * 730d439 docs: add pr and review rules to contributing guide
+| |/  
+|/|   
+* |   b0deac0 Merge pull request #10 from newids/feature/leader-team-setup
+|\ \  
+| |/  
+|/|   
+| * 21fa8f2 docs: record amend scenario in troubleshooting log
+| * 0e5a92e chore: set team github ids
+|/  
+*   0936886 Merge pull request #1 from newids/claude/dreamy-thompson-s397oh
+|\  
+| * b6fbf1e (origin/claude/dreamy-thompson-s397oh) feat: restructure mission environment for three member team
+| * e4fac0b (origin/feat/b2-2-mission) docs: align guides and answers with evaluation criteria
+| * 283adaf feat: B2-2 Git 협업 미션 결과물 추가
+|/  
+* 6dbf740 Initial commit
