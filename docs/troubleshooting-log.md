@@ -18,6 +18,21 @@
 
 (팀장 작성 예정: 참여자 / 상황 / 시도한 명령·절차 / 결과 / 왜 이 방법을 선택했는가 / 관련 PR)
 
+git commit 명령 수행 중 message에 오타가 발생하여 amend 옵션으로 수정하였음.
+
+```
+git commit -am "chore: set team githb ids"
+git log --oneline -1
+git commit --amend -m "chore: set team github ids"
+```
+메시지가 고쳐졌고 해시가 바뀌었다(b33d074 → 794d9ae). 기존 커밋을 새 커밋으로 교체한 것이다.
+ 주의: 이미 push한 커밋을 amend하면 원격과 히스토리가 달라져 강제 푸시가 필요하다. push 전에만 쓴다.
+왜 이 방법을 선택했는가(Why)
+ push 전 마지막 커밋 하나의 메시지만 틀렸으므로, 커밋을 하나 더 만드는 것보다 교체가 깔끔하다.
+```
+b7ae12e (HEAD -> feature/leader-team-setup) chore: set team githb ids
+0e5a92e (HEAD -> feature/leader-team-setup) chore: set team github ids
+```
 ---
 
 ## 시나리오 2: `git reset --soft HEAD~1` (로컬 커밋 취소 + 변경 유지)
