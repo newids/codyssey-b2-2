@@ -16,10 +16,6 @@ class TestChunk(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     chunk([1, 2], size)
 
-    def test_raises_on_non_positive_size(self):
-        with self.assertRaises(ValueError):
-            chunk([1, 2], 0)
-
 
 class TestUnique(unittest.TestCase):
     def test_removes_duplicates_keeping_order(self):
