@@ -8,7 +8,7 @@
 
 | 역할 | 브랜치에 쓰는 이름 | GitHub | 담당 결과물 |
 | --- | --- | --- | --- |
-| 팀장 | `leader` | `@ᄉnewids` | `math_utils` |
+| 팀장 | `leader` | `@newids` | `math_utils` |
 | 팀원1 | `member1` | `@hyun02063185-AX-beginner` | `string_utils` |
 | 팀원2 | `member2` | `@ellysuh22` | `list_utils`, `date_utils` |
 
