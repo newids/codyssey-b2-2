@@ -14,9 +14,9 @@
 
 | 팀원 | GitHub | Issue → PR (생성·병합 ≥2) | 리뷰한 PR (남의 PR ≥2) | 리뷰 반영 (≥1) | 트러블슈팅 | 결과물 커밋 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 팀장 | `@<leader-id>` | TODO, TODO, TODO, TODO | TODO, TODO | TODO(코멘트 → 반영 커밋) | amend | `math_utils.py` TODO(커밋) |
-| 팀원1 | `@<member1-id>` | TODO, TODO, TODO, TODO | TODO, TODO | TODO | reset --soft | `string_utils.py` TODO |
-| 팀원2 | `@<member2-id>` | TODO, TODO, TODO, TODO | TODO, TODO | TODO | stash, revert | `list_utils.py`, `date_utils.py` TODO |
+| 팀장 | `@ᄉnewids` | TODO, TODO, TODO, TODO | TODO, TODO | TODO(코멘트 → 반영 커밋) | amend | `math_utils.py` TODO(커밋) |
+| 팀원1 | `@hyun02063185-AX-beginner` | TODO, TODO, TODO, TODO | TODO, TODO | TODO | reset --soft | `string_utils.py` TODO |
+| 팀원2 | `@ellysuh22` | TODO, TODO, TODO, TODO | TODO, TODO | TODO | stash, revert | `list_utils.py`, `date_utils.py` TODO |
 
 ## Key Docs
 
