@@ -1,6 +1,6 @@
 import unittest
 
-from src.utils.math_utils import average, clamp
+from src.toolkit.math_utils import average, clamp
 
 
 class TestClamp(unittest.TestCase):
