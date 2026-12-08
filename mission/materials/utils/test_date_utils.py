@@ -21,7 +21,3 @@ class TestIsWeekend(unittest.TestCase):
 
     def test_friday_is_not_weekend(self):
         self.assertFalse(is_weekend("2026-11-27"))
-
-
-if __name__ == "__main__":
-    unittest.main()

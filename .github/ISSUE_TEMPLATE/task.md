@@ -13,4 +13,4 @@ assignees: ""
 -
 
 ## 브랜치
-- `feature/<이름>-<주제>`
+- `feature/<leader|member1|member2>-<주제>`

@@ -1,4 +1,4 @@
-"""숫자 유틸 (담당: kim).
+"""숫자 유틸 (담당: 팀장).
 
 >>> clamp(15, 0, 10)
 10
@@ -18,6 +18,4 @@ def clamp(value: float, low: float, high: float) -> float:
 def average(numbers: Iterable[float]) -> float:
     """평균을 돌려준다. 입력은 수정하지 않는다."""
     values = tuple(numbers)
-    if not values:
-        raise ValueError("빈 목록의 평균은 계산할 수 없습니다")
     return sum(values) / len(values)

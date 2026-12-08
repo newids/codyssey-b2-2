@@ -21,4 +21,7 @@ new_sandbox() {
   # 사용자 전역 훅/설정 영향 차단
   export GIT_CONFIG_GLOBAL=/dev/null
   export GIT_CONFIG_NOSYSTEM=1
+  # 전역 설정을 껐으므로 기본 작성자를 지정한다 (as <이름>이 필요할 때 덮어쓴다)
+  export GIT_AUTHOR_NAME=demo GIT_AUTHOR_EMAIL=demo@team.local
+  export GIT_COMMITTER_NAME=demo GIT_COMMITTER_EMAIL=demo@team.local
 }

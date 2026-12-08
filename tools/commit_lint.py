@@ -11,7 +11,7 @@ import subprocess
 import sys
 from typing import List
 
-ALLOWED_TYPES = ("feat", "fix", "docs", "refactor", "test", "chore", "style", "perf", "ci")
+ALLOWED_TYPES = ("feat", "fix", "docs", "refactor", "test", "chore", "style", "perf", "ci", "revert")
 HEADER = re.compile(r"^(?P<type>[a-z]+)(\([\w-]+\))?!?: (?P<subject>.+)$")
 GIT_GENERATED = re.compile(r"^(Merge |Revert \")")
 MEANINGLESS = {"update", "fix", "temp", "wip", "final", "bug fix", "edit file", "change", "modify", "test"}

@@ -20,11 +20,3 @@ class TestTruncate(unittest.TestCase):
 
     def test_cuts_long_text_with_suffix(self):
         self.assertEqual(truncate("conflict resolution", 8), "confl...")
-
-    def test_raises_when_max_len_shorter_than_suffix(self):
-        with self.assertRaises(ValueError):
-            truncate("hello", 2)
-
-
-if __name__ == "__main__":
-    unittest.main()

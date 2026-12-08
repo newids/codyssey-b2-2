@@ -30,7 +30,7 @@ class TestCheckMessage(unittest.TestCase):
         self.assertTrue(check_message("feat: clamp"))
 
     def test_allows_git_generated_merge_and_revert(self):
-        self.assertEqual(check_message("Merge pull request #8 from team/feature/lee-string-utils"), [])
+        self.assertEqual(check_message("Merge pull request #8 from team/feature/member1-string-utils"), [])
         self.assertEqual(check_message('Revert "feat: add date utils"'), [])
 
     def test_ignores_comment_lines_and_body(self):

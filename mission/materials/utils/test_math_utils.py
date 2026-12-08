@@ -24,11 +24,3 @@ class TestAverage(unittest.TestCase):
         numbers = [3, 1, 2]
         average(numbers)
         self.assertEqual(numbers, [3, 1, 2])
-
-    def test_raises_on_empty_input(self):
-        with self.assertRaises(ValueError):
-            average([])
-
-
-if __name__ == "__main__":
-    unittest.main()

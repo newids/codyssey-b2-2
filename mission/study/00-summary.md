@@ -1,4 +1,6 @@
-# 학습 노트: Git 협업 핵심
+# 요약 노트: Git 협업 핵심
+
+주제별 자세한 설명은 01~04 문서에 있다. 이 문서는 평가 직전에 다시 보는 용도다.
 
 ## 1. 브랜치 = 커밋을 가리키는 포인터
 
@@ -15,7 +17,7 @@
          ↑                              ↑
      feature                         feature (커밋 후 이동)
 ```
-확인: `scripts/demo_branch_pointer.sh`
+확인: `scripts/demo_branch_pointer.sh` · 자세히: [01](01-branch-and-github-flow.md)
 
 ## 2. GitHub Flow
 
