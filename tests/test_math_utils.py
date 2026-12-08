@@ -24,3 +24,8 @@ class TestAverage(unittest.TestCase):
         numbers = [3, 1, 2]
         average(numbers)
         self.assertEqual(numbers, [3, 1, 2])
+
+# tests/test_math_utils.py 의 TestAverage 클래스 끝에 추가
+    def test_raises_on_empty_input(self):
+        with self.assertRaises(ValueError):
+            average([])
