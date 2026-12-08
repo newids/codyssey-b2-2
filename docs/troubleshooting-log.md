@@ -37,7 +37,72 @@ b7ae12e (HEAD -> feature/leader-team-setup) chore: set team githb ids
 
 ## 시나리오 2: `git reset --soft HEAD~1` (로컬 커밋 취소 + 변경 유지)
 
-(팀원1 작성 예정: 참여자 / 상황 / 시도한 명령·절차 / 결과 / 왜 이 방법을 선택했는가 / 관련 PR)
+### 참여자
+- 팀원1: hyun02063185-AX-beginner (실습 및 해결 과정 기록)
+
+### 상황
+- `feature/member1-string-utils` 브랜치에서 `slugify`, `truncate` 함수를 구현하고 테스트 코드를 작성하였다.
+- `git add .` 명령어를 사용하면서 작업 확인용 임시 파일인 `notes.txt`가 커밋에 함께 포함되었다.
+- 아직 원격 저장소에 push하지 않은 상태에서 불필요한 파일을 제외하고 다시 커밋해야 하는 상황이다.
+
+### 시도한 명령/절차
+
+1. 최근 커밋과 포함된 파일을 확인하였다.
+
+   ```bash
+   git log --oneline -2
+   git show --stat --oneline HEAD
+   ```
+
+2. 최근 커밋을 취소하되 변경 사항은 스테이징 영역에 유지하였다.
+
+   ```bash
+   git reset --soft HEAD~1
+   git status --short
+   ```
+
+3. `git status --short` 실행 결과
+
+   ```text
+   A  notes.txt
+   A  src/utils/string_utils.py
+   A  tests/test_string_utils.py
+   ```
+
+4. 임시 파일을 스테이징 영역에서 제외하고 삭제하였다.
+
+   ```bash
+   git restore --staged notes.txt
+   rm notes.txt
+   ```
+
+5. 필요한 파일만 다시 커밋하였다.
+
+   ```bash
+   git commit -m "feat: add slugify and truncate to string utils"
+   ```
+
+6. 최종 커밋에 포함된 파일을 확인하였다.
+
+   ```bash
+   git show --stat --oneline HEAD
+   ```
+
+### 결과
+- 최근 커밋을 취소하면서도 기존 소스 코드의 변경 사항을 유지할 수 있었다.
+- 불필요한 `notes.txt`를 제외하고 필요한 파일만 다시 커밋하였다.
+- 소스 코드의 손실 없이 잘못된 커밋을 정리하였다.
+
+### 왜 이 방법을 선택했는가(Why)
+- 아직 원격 저장소에 push하지 않은 개인 브랜치의 커밋이므로 `reset`을 사용해도 다른 팀원의 작업에 영향을 주지 않는다.
+- `--soft` 옵션은 HEAD를 이전 커밋으로 이동시키면서 스테이징 영역과 작업 디렉터리의 변경 사항을 유지한다.
+- 기존 변경 사항을 다시 작성하거나 스테이징할 필요 없이 불필요한 파일만 제외할 수 있다.
+
+### 주의할 점
+- 이미 원격 저장소에 공유된 커밋은 팀원과 합의 없이 reset하지 않는다.
+- 공유된 커밋을 취소해야 하는 경우에는 기존 이력을 보존하는 `git revert`를 우선 고려한다.
+- `git add .` 실행 후에는 `git status`를 통해 커밋에 포함될 파일을 확인한다.
+
 
 ---
 
