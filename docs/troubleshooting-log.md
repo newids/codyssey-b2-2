@@ -43,7 +43,74 @@ b7ae12e (HEAD -> feature/leader-team-setup) chore: set team githb ids
 
 ## 시나리오 3: `git revert` (원격에 push된 커밋 취소)
 
-(팀원2 작성 예정: 참여자 / 상황 / 시도한 명령·절차 / 결과 / 왜 이 방법을 선택했는가 / 관련 PR)
+### 참여자
+- 팀원2: ellysuh22 (수행·기록), 팀장(검토)
+
+### 상황
+- `feature/member2-list-utils`에서 `src/utils/list_utils.py`만 복사하고 테스트는 아직 넣지 않은 미완성 상태였다.
+- 이때 팀원1의 T6 PR(#20) 리뷰 요청이 와서, 팀원1 브랜치로 옮겨 코드를 직접 실행해 봐야 했다.
+- 미완성 코드를 커밋하기는 애매했다.
+
+### 시도한 명령/절차
+1. 작업을 서랍(stash)에 넣었다. 새 파일(`??`)이라 `-u`를 붙였다.
+
+   ```text
+   $ git stash push -u -m "member2: list utils 작성 중"
+   Saved working directory and index state On feature/member2-list-utils: member2: list utils 작성 중
+   $ git stash list
+   stash@{0}: On feature/member2-list-utils: member2: list utils 작성 중
+   $ git status --short
+   (출력 없음)
+   ```
+
+2. 팀원1 브랜치로 옮겨 테스트와 버그를 직접 확인했다.
+
+   ```text
+   $ git fetch origin
+    * [new branch]      feature/member1-string-utils -> origin/feature/member1-string-utils
+   $ git switch feature/member1-string-utils
+   branch 'feature/member1-string-utils' set up to track 'origin/feature/member1-string-utils'.
+   Switched to a new branch 'feature/member1-string-utils'
+   $ python3 -c "from src.utils.string_utils import truncate; print(truncate('hello', 2))"
+   hell...
+   ```
+   - `max_len`(2)보다 긴 결과가 나와 PR #20에 Request changes로 리뷰했고, 팀원1이 ValueError로 고친 뒤 Approve했다.
+
+3. 작업을 꺼냈다(`git stash pop`).
+
+   ```text
+   $ git stash pop
+   Untracked files:
+           src/utils/list_utils.py
+   Dropped refs/stash@{0} (78f0ef78d6f36461373402e9eb563d135a56ebc9)
+   $ git status --short
+   ?? src/utils/list_utils.py
+   ```
+
+4. 실수: 내 브랜치로 돌아가기 전에 팀원1 브랜치에서 pop했다(`git status`에 `behind 1 ... can be fast-forwarded`가 보여 알아챘다). 커밋 전의 새 파일이라 브랜치를 옮기면 그대로 따라오므로 전환만 했다.
+
+   ```text
+   $ git switch feature/member2-list-utils
+   Switched to branch 'feature/member2-list-utils'
+   $ git status --short
+   ?? src/utils/list_utils.py
+   ```
+
+### 결과
+- 작업 트리를 비운 상태로 팀원1 브랜치에서 리뷰를 마쳤고, 돌아와서 `list_utils.py`를 그대로 복원했다.
+- 팀원1 브랜치에는 아무것도 커밋되지 않았다.
+
+### 왜 이 방법을 선택했는가(Why)
+- 미완성 코드를 "wip" 같은 커밋으로 남기면 커밋 규칙 위반이고 히스토리가 지저분해진다.
+- stash는 커밋 없이 작업을 잠시 치워 두고, 끝나면 그대로 되돌릴 수 있다.
+
+### 주의할 점
+- 새로 만든(untracked) 파일은 `-u`를 붙여야 함께 보관된다.
+- `git stash pop`은 **지금 있는 브랜치**에 꺼낸다. pop 전에 `git branch --show-current`로 위치를 확인한다.
+- stash는 내 컴퓨터에만 있고 push되지 않는다. pop 중 충돌이 나면 stash가 지워지지 않으므로 해결 후 `git stash drop`을 실행한다.
+
+### 관련 PR
+- 리뷰한 PR: #20 (팀원1 T6) / 기록 PR: T7 `feature/member2-list-utils`
 
 ---
 
