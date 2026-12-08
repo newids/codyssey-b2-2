@@ -1,6 +1,6 @@
 import unittest
 
-from src.utils.list_utils import chunk, unique
+from src.toolkit.list_utils import chunk, unique
 
 
 class TestChunk(unittest.TestCase):
