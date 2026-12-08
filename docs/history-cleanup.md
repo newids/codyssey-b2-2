@@ -1,23 +1,36 @@
 # History Cleanup (보너스: `git rebase -i`)
 
-> 작성 방법: 팀장이 작업 T5(`feature/leader-math-utils`)에서 push 전에 수행하고 같은 PR에 기록한다.
-> 작성 예시: [mission/materials/logs/history-cleanup-example.md](../mission/materials/logs/history-cleanup-example.md)
+- 수행: 팀장 / 브랜치: `feature/leader-math-utils` (push 전, 개인 브랜치)
 
 ## 정리 전
-
-(팀장 작성 예정: `git log --oneline main..HEAD` 출력)
+```text
+0b22b03 test: add math utils tests
+faf0b60 fix: clarify average docstring wording
+a0617a4 feat: add clamp and average to math utils
+```
 
 ## 명령
-
-(팀장 작성 예정)
+```bash
+git branch backup/leader-math-utils
+git rebase -i main
+# 에디터에서 두 번째 줄을 fixup으로 바꿈
+#   pick   a0617a4 feat: add clamp and average to math utils
+#   fixup  faf0b60 fix: clarify average docstring wording
+#   pick   0b22b03 test: add math utils tests
+42a821c (HEAD -> feature/leader-math-utils) test: add math utils tests
+f5f43e7 fix: clarify average docstring wording
+9d82444 feat: add clamp and average to math utils
+```
 
 ## 정리 후
-
-(팀장 작성 예정: `git log --oneline main..HEAD` 출력)
+```text
+01aa397 (HEAD -> feature/leader-math-utils) test: add math utils tests
+127a245 feat: add clamp and average to math utils
+```
 
 ## 비교와 주의점
-
-(팀장 작성 예정)
+- "기능 추가"와 "바로 고친 문구"가 하나의 커밋이 되어, 리뷰어가 볼 커밋이 3개에서 2개로 줄었다.
+- 손대지 않은 `test:` 커밋까지 해시가 모두 바뀌었다(`0b22b03` → `f835ab5`). 이미 push한 브랜치였다면 강제 푸시가 필요했을 것이다.
 
 ## 리베이스 안전 수칙
 
