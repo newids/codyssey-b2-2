@@ -1,6 +1,6 @@
 import unittest
 
-from src.toolkit.date_utils import days_between, format_day_first, is_weekend
+from src.toolkit.date_utils import days_between, is_weekend
 
 
 class TestDaysBetween(unittest.TestCase):
@@ -21,8 +21,3 @@ class TestIsWeekend(unittest.TestCase):
 
     def test_friday_is_not_weekend(self):
         self.assertFalse(is_weekend("2026-11-27"))
-
-
-class TestFormatDayFirst(unittest.TestCase):
-    def test_formats_day_month_year(self):
-        self.assertEqual(format_day_first("2026-11-28"), "28/11/2026")

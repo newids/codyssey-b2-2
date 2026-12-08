@@ -112,6 +112,69 @@ b7ae12e (HEAD -> feature/leader-team-setup) chore: set team githb ids
 - 팀원2: ellysuh22 (수행·기록), 팀장(검토)
 
 ### 상황
+- T10(PR #24)에서 일/월/연 형식 함수 `format_day_first`를 커밋 `35c474e`로 넣었다. 팀 규칙(날짜는 ISO 형식만)에 어긋난다.
+- PR #24가 이미 `main`에 병합(`9a48cf7`)되었고 팀원들도 pull한 상태라, 기록을 지우는 `reset`은 쓸 수 없다.
+- `main`은 보호되어 있어 직접 push할 수 없으므로 revert 커밋도 브랜치에서 만들어 PR로 넣는다.
+
+### 시도한 명령/절차
+1. 최신 `main`에서 새 브랜치를 만들고 되돌릴 커밋을 찾았다.
+
+   ```text
+   $ git switch main && git pull origin main
+   $ git switch -c feature/member2-revert-day-first-format
+   $ git log --oneline -4
+   9a48cf7 Merge pull request #24 from newids/feature/member2-date-utils
+   35c474e feat: add day first format function to date utils
+   877755c feat: add days_between and is_weekend to date utils
+   1145c9f Merge pull request #22 from newids/feature/member1-string-utils-snake-case
+   ```
+   - 되돌릴 대상은 병합 커밋 `9a48cf7`이 아니라 그 안의 일반 커밋 `35c474e`다. 병합 커밋 전체를 되돌려야 할 때만 `git revert -m 1 <병합 커밋>`을 쓴다.
+
+2. 해당 커밋만 되돌리는 새 커밋을 만들었다.
+
+   ```text
+   $ git revert --no-edit 35c474e
+   $ git log --oneline -3
+   d06eb56 Revert "feat: add day first format function to date utils"
+   9a48cf7 Merge pull request #24 from newids/feature/member2-date-utils
+   35c474e feat: add day first format function to date utils
+   ```
+
+3. 함수가 사라졌는지, 테스트가 통과하는지 확인했다.
+
+   ```text
+   $ grep -c format_day_first src/toolkit/date_utils.py
+   0
+   $ python3 -m unittest discover -s tests -t .
+   Ran 42 tests in 0.001s
+
+   OK
+   ```
+
+### 결과
+- 되돌린 커밋: `35c474e` → revert 커밋 `d06eb56`. `format_day_first` 함수와 테스트가 함께 빠졌고(테스트 43개 → 42개), 나머지 기능은 그대로다.
+- 원래 커밋 `35c474e`는 히스토리에 그대로 남아 "언제 들어갔고 언제 취소됐는지"를 추적할 수 있다.
+
+### 왜 이 방법을 선택했는가(Why)
+- 이미 `main`에 병합되어 공유된 커밋을 `reset`으로 지우면 팀원들의 기록과 어긋나고 강제 푸시가 필요하다(팀 규칙상 금지).
+- `revert`는 반대 내용의 새 커밋을 추가하므로 기록을 보존하면서 안전하게 취소할 수 있고, 일반 push와 PR로 넣을 수 있다.
+
+### 주의할 점
+- 공유된 커밋은 reset ❌, revert ✅.
+- 병합 커밋 해시를 그냥 revert하면 "부모를 지정하라"는 오류가 난다. 일반 커밋을 고르거나 `-m 1`을 쓴다.
+- 이 기록 PR에서 시나리오 4(stash) 내용이 시나리오 3 자리에 잘못 들어가 있던 것을 시나리오 4로 옮겼다.
+
+### 관련 PR
+- 되돌린 PR: #24 (T10) / revert PR: T11 `feature/member2-revert-day-first-format`
+
+---
+
+## 시나리오 4: `git stash` / `git stash pop` (작업 보관 후 전환)
+
+### 참여자
+- 팀원2: ellysuh22 (수행·기록), 팀장(검토)
+
+### 상황
 - `feature/member2-list-utils`에서 `src/utils/list_utils.py`만 복사하고 테스트는 아직 넣지 않은 미완성 상태였다.
 - 이때 팀원1의 T6 PR(#20) 리뷰 요청이 와서, 팀원1 브랜치로 옮겨 코드를 직접 실행해 봐야 했다.
 - 미완성 코드를 커밋하기는 애매했다.
@@ -177,8 +240,3 @@ b7ae12e (HEAD -> feature/leader-team-setup) chore: set team githb ids
 ### 관련 PR
 - 리뷰한 PR: #20 (팀원1 T6) / 기록 PR: T7 `feature/member2-list-utils`
 
----
-
-## 시나리오 4: `git stash` / `git stash pop` (작업 보관 후 전환)
-
-(팀원2 작성 예정: 참여자 / 상황 / 시도한 명령·절차 / 결과 / 왜 이 방법을 선택했는가 / 관련 PR)
