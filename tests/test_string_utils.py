@@ -1,6 +1,6 @@
 import unittest
 
-from src.utils.string_utils import slugify, truncate
+from src.utils.string_utils import slugify, snake_case, truncate
 
 
 class TestSlugify(unittest.TestCase):
@@ -24,3 +24,10 @@ class TestTruncate(unittest.TestCase):
     def test_raises_when_max_len_shorter_than_suffix(self):
         with self.assertRaises(ValueError):
             truncate("hello", 2)
+
+class TestSnakeCase(unittest.TestCase):
+    def test_lowercases_and_joins_with_underscore(self):
+        self.assertEqual(snake_case("Hello Git World"), "hello_git_world")
+
+    def test_removes_special_characters(self):
+        self.assertEqual(snake_case("  PR #12: Fix!! "), "pr_12_fix")
