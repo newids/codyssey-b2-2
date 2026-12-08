@@ -17,6 +17,7 @@ def slugify(text: str) -> str:
 
 def truncate(text: str, max_len: int, suffix: str = "...") -> str:
     """max_len을 넘으면 잘라서 suffix를 붙인다."""
-    if len(text) <= max_len:
+    if max_len < len(suffix):
+        raise ValueError(f"max_len({max_len})은 suffix 길이({len(suffix)}) 이상이어야 합니다")
         return text
     return text[: max_len - len(suffix)] + suffix
