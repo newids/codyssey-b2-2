@@ -1,6 +1,6 @@
 import unittest
 
-from src.utils.string_utils import slugify, snake_case, truncate
+from src.toolkit.string_utils import slugify, snake_case, truncate
 
 
 class TestSlugify(unittest.TestCase):

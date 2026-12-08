@@ -37,8 +37,8 @@
 | `date_utils` | 팀원2 | `days_between`, `is_weekend` | `days_between("2026-11-01", "2026-11-28")` → `27` |
 
 ```python
-from src.utils.math_utils import clamp
-from src.utils.string_utils import slugify
+from src.toolkit.math_utils import clamp
+from src.toolkit.string_utils import slugify
 
 branch = "feature/leader-" + slugify("Add Math Utils")   # feature/leader-add-math-utils
 ```
@@ -47,7 +47,7 @@ branch = "feature/leader-" + slugify("Add Math Utils")   # feature/leader-add-ma
 
 ```bash
 python3 -m unittest discover -s tests -t . -v            # 단위 테스트
-python3 -m doctest -v src/utils/*.py                     # docstring 예시 검증
+python3 -m doctest -v src/toolkit/*.py                     # docstring 예시 검증
 git config core.hooksPath .githooks                      # 커밋 메시지 규칙 자동 검사 켜기
 python3 -m tools.commit_lint --range origin/main..HEAD   # 내 브랜치 커밋 메시지 점검
 python3 -m tools.check_progress                          # 팀원별 PR·리뷰 기준 충족 여부 점검
@@ -56,7 +56,7 @@ python3 -m tools.check_progress                          # 팀원별 PR·리뷰 
 ## 폴더 구조
 
 ```text
-src/utils/     팀원별 유틸 함수
+src/toolkit/     팀원별 유틸 함수
 tests/         단위 테스트 (unittest)
 tools/         커밋 메시지 검사기, 진행 상황 점검기
 docs/          협업 문서 3종 + 히스토리 증빙
