@@ -1,0 +1,487 @@
+{
+ "repo": "newids/codyssey-b2-2",
+ "protection": {
+  "approvals": 1,
+  "admins": true,
+  "force_push": false,
+  "resolve": true
+ },
+ "issues": {
+  "14": "fix: revert day first format function in date utils",
+  "13": "feat: add date utils (days_between, is_weekend)",
+  "12": "feat: add list utils (chunk, unique)",
+  "11": "docs: add pr and review rules to contributing guide",
+  "9": "docs: add git log graph and submission links",
+  "8": "feat: add snake_case to string utils",
+  "7": "feat: add string utils (slugify, truncate)",
+  "6": "docs: add branch naming and commit rules to contributing guide",
+  "5": "refactor: rename utils package to toolkit",
+  "4": "feat: add math utils (clamp, average)",
+  "3": "docs: add branch strategy and conflict flow to contributing guide",
+  "2": "chore: set team github ids"
+ },
+ "prs": [
+  {
+   "number": 10,
+   "title": "Feature/leader team setup",
+   "author": "newids",
+   "body": "## 연결 이슈\n- Closes #2 \n\n## 변경 사항(What)\n- 문서에 팀원 github 아이디 등록\n\n## 변경 이유(Why)\n- 프로젝트 팀원 셋업\n\n## 테스트/검증(How)\n- [ ] `python3 -m unittest discover -s tests -t .` 통과\n- [ ] `python3 -m tools.commit_lint --range origin/main..HEAD` 통과\n- [ ] 최신 main을 merge 받아 충돌 없음 (충돌 있었다면 `docs/conflict-resolution.md`에 기록)\n\n## 리뷰어에게\n- 특히 봐 줬으면 하는 부분:\n 팀원 github id 오타가 없는지 확인\n",
+   "reviews": [
+    {
+     "user": "hyun02063185-AX-beginner",
+     "body": "기본 요구 사항에 맞춰 작성되었는지 내용 확인했습니다."
+    }
+   ],
+   "review_comments": [],
+   "comments": [
+    {
+     "user": "hyun02063185-AX-beginner",
+     "body": "내용 확인 중"
+    },
+    {
+     "user": "newids",
+     "body": "리뷰 감사합니다. 팀 GitHub ID 설정은 0e5a92e, amend 시나리오 기록은 21fa8f2에서 반영했습니다."
+    }
+   ],
+   "merged_at": "2026-12-08T04:06:15Z",
+   "merge_commit": "b0deac0",
+   "branch": "feature/leader-team-setup",
+   "approved_by": [
+    "hyun02063185-AX-beginner"
+   ],
+   "closes": [
+    2
+   ]
+  },
+  {
+   "number": 15,
+   "title": "docs: add branch strategy and conflict flow to contributing guide",
+   "author": "newids",
+   "body": "## 연결 이슈\n- Closes #3 \n\n## 변경 사항(What)\n- contributing.md 의 1장, 6, 7장을 수정\n\n## 변경 이유(Why)\n- 브랜치 정책과 충돌 플로우 정리\n\n## 테스트/검증(How)\n- [ ] `python3 -m unittest discover -s tests -t .` 통과\n- [ ] `python3 -m tools.commit_lint --range origin/main..HEAD` 통과\n- [ ] 최신 main을 merge 받아 충돌 없음 (충돌 있었다면 `docs/conflict-resolution.md`에 기록)\n\n## 리뷰어에게\n- 특히 봐 줬으면 하는 부분:\n",
+   "reviews": [
+    {
+     "user": "hyun02063185-AX-beginner",
+     "body": "필요없는 텍스트는 있으나 내용에 문제는 없습니다."
+    },
+    {
+     "user": "newids",
+     "body": ""
+    },
+    {
+     "user": "newids",
+     "body": ""
+    }
+   ],
+   "review_comments": [
+    {
+     "user": "hyun02063185-AX-beginner",
+     "body": "해당 텍스트는 없어도 되겠네요"
+    },
+    {
+     "user": "hyun02063185-AX-beginner",
+     "body": "이 내용도 없어도 되겠어요"
+    },
+    {
+     "user": "newids",
+     "body": "4절의 \"(팀원2 작성 예정)\"은 팀원2가 T3(#17)에서 채울 자리라 일부러 남겨 두었습니다. #17의 730d439에서 채워졌습니다."
+    },
+    {
+     "user": "newids",
+     "body": "5절도 같은 이유로 남겨 두었고, #17의 730d439에서 팀원2가 채웠습니다."
+    }
+   ],
+   "comments": [],
+   "merged_at": "2026-12-08T05:52:00Z",
+   "merge_commit": "bca10ab",
+   "branch": "feature/leader-contributing-strategy",
+   "approved_by": [
+    "hyun02063185-AX-beginner"
+   ],
+   "closes": [
+    3
+   ]
+  },
+  {
+   "number": 16,
+   "title": "docs: add branch naming and commit rules to contributing guide",
+   "author": "hyun02063185-AX-beginner",
+   "body": "## 연결 이슈\n- Closes #6 \n\n## 변경 사항(What)\n- CONTRIBUTING.md 2절 브랜치 네이밍 규칙 작성\n- CONTRIBUTING.md 3절 커밋 메시지 컨벤션 작성\n- 브랜치 이름 형식 및 사용 예시 추가\n- 커밋 메시지 유형별 예시와 금지 사항 추가\n\n## 변경 이유(Why)\n- 팀원 간 일관된 브랜치 네이밍 규칙을 적용하기 위함\n- 커밋 메시지만으로 변경 목적과 내용을 파악할 수 있도록 하기 위함\n\n## 테스트/검증(How)\n- [ ] `python3 -m unittest discover -s tests -t .` 통과\n- [ ] `python3 -m tools.commit_lint --range origin/main..HEAD` 통과\n- [ ] 최신 main을 merge 받아 충돌 없음\n- [x] 커밋 메시지 검사 훅 통과\n\n## 리뷰어에게\n- 브랜치 네이밍 규칙이 명확한지 확인 부탁드립니다.\n- 커밋 메시지 유형과 예시가 적절한지 검토 부탁드립니다.",
+   "reviews": [
+    {
+     "user": "ellysuh22",
+     "body": "규칙이 잘 정리되어 있어요. 31번째 줄 코멘트만 확인 부탁드려요."
+    },
+    {
+     "user": "hyun02063185-AX-beginner",
+     "body": ""
+    }
+   ],
+   "review_comments": [
+    {
+     "user": "ellysuh22",
+     "body": "31번째 줄: 금지 단어에 `fix`가 있는데, 위 표(23번째 줄)에서는 `fix`가 허용 type이라 처음 보는 사람은 헷갈릴 수 있을 것 같아요. \"`fix` 한 단어만 쓰는 메시지 금지\"처럼 '단독으로 쓸 때'라는 조건을 붙이면 더 명확할 것 같습니다."
+    },
+    {
+     "user": "hyun02063185-AX-beginner",
+     "body": "표에 fix는 type으로 되어 있어서 문맥상 구분됩니다. 이번에 고치지지는 않겠습니다."
+    }
+   ],
+   "comments": [],
+   "merged_at": "2026-12-08T06:04:36Z",
+   "merge_commit": "ae69308",
+   "branch": "feature/member1-contributing-branch-commit",
+   "approved_by": [
+    "ellysuh22"
+   ],
+   "closes": [
+    6
+   ]
+  },
+  {
+   "number": 17,
+   "title": "docs: add pr and review rules to contributing guide",
+   "author": "ellysuh22",
+   "body": "\n## 연결 이슈\n- Closes #11\n\n## 변경 사항(What)\n- CONTRIBUTING 4절(PR 규칙), 5절(코드 리뷰 규칙) 작성\n- 2절 브랜치 형식에 이슈 번호를 넣는 안 제안: `feature/<주제>-<이슈번호>`\n\n## 변경 이유(Why)\n- PR 본문 필수 항목과 리뷰 최소 품질 기준(실질 코멘트 1개 이상)을 팀 규칙으로 고정하기 위해\n- 브랜치 이름만 보고 어떤 이슈 작업인지 알 수 있게 하기 위해\n\n## 테스트/검증(How)\n- [x] `python3 -m unittest discover -s tests -t .` 통과 (문서 변경만 있음)\n- [x] 커밋 메시지 commit-msg 훅 통과 (730d439)\n- [ ] 최신 main을 merge 받아 충돌 없음 → 팀원1의 T2와 2절 \"형식\" 줄이 겹쳐 충돌 예정 (실습 #1), 해결 후 `docs/conflict-resolution.md`에 기록\n\n## 리뷰어에게\n- 특히 봐 줬으면 하는 부분: 5절의 \"실질 코멘트\" 정의가 팀이 지키기에 충분히 구체적인지",
+   "reviews": [
+    {
+     "user": "newids",
+     "body": "수정사항 확인했습니다."
+    },
+    {
+     "user": "newids",
+     "body": "`docs/CONTRIBUTING.md` 2절: 충돌 해결안(`feature/<이름>-<주제>` 형식 유지 + 이슈는 PR 본문의 `Closes #n`으로 연결)이 팀원1의 T2 의도와 이미 만든 브랜치 이름을 모두 살려서 좋습니다. 5절 \"실질 코멘트\" 정의에 파일·라인 근거 예시가 있어 기준이 분명합니다. 병합 커밋 db50fc2의 메시지 오타(`chaged`)는 이미 push된 커밋이라 그대로 두는 것이 맞고, 다음부터는 병합 커밋 기본 메시지를 유지하면 히스토리에서 알아보기 쉽겠습니다."
+    }
+   ],
+   "review_comments": [],
+   "comments": [
+    {
+     "user": "ellysuh22",
+     "body": "리뷰 감사합니다. db50fc2에서 2절 브랜치 형식 충돌(T3과 같은 줄 수정)을 합의안으로 해결했고, 기록은 #18(33349f7)에 남겼습니다."
+    }
+   ],
+   "merged_at": "2026-12-08T06:36:40Z",
+   "merge_commit": "a3cad03",
+   "branch": "feature/member2-contributing-pr-review",
+   "approved_by": [
+    "newids"
+   ],
+   "closes": [
+    11
+   ]
+  },
+  {
+   "number": 18,
+   "title": "docs: record branch naming conflict resolution",
+   "author": "ellysuh22",
+   "body": "## 연결 이슈\n- Closes #11\n\n## 변경 사항(What)\n- docs/conflict-resolution.md 충돌 기록 #1 작성 (PR #17에서 해결한 2절 브랜치 형식 충돌)\n\n## 변경 이유(Why)\n- PR #17 병합 전에 기록 커밋이 빠져서 별도 PR로 올림\n\n## 테스트/검증(How)\n- [ ] `python3 -m unittest discover -s tests -t .` 통과\n- [ ] `python3 -m tools.commit_lint --range origin/main..HEAD` 통과\n- [ ] 최신 main을 merge 받아 충돌 없음 (충돌 있었다면 `docs/conflict-resolution.md`에 기록)\n\n## 리뷰어에게\n- 특히 봐 줬으면 하는 부분:\n\n",
+   "reviews": [
+    {
+     "user": "newids",
+     "body": "확인했습니다."
+    },
+    {
+     "user": "newids",
+     "body": "`docs/conflict-resolution.md` 충돌 기록 #1: 충돌 마커 원문, 해결 명령, 병합 커밋 db50fc2의 부모(730d439, ae69308)까지 적혀 있어 문서만 보고 같은 상황을 재현할 수 있습니다. 다만 PR 본문의 `Refs #11`은 진행 점검기(`tools/check_progress`)가 이슈 연동으로 인식하지 않으니 `Closes #11`로 바꿔 주세요."
+    }
+   ],
+   "review_comments": [],
+   "comments": [
+    {
+     "user": "ellysuh22",
+     "body": "33349f7에서 충돌 기록 #1(마커 원문, 해결 과정, 병합 커밋 db50fc2)을 작성했습니다."
+    }
+   ],
+   "merged_at": "2026-12-08T06:51:19Z",
+   "merge_commit": "d9883f6",
+   "branch": "feature/member2-conflict-log",
+   "approved_by": [
+    "newids"
+   ],
+   "closes": [
+    11
+   ]
+  },
+  {
+   "number": 19,
+   "title": "feat: add clamp and average to math utils",
+   "author": "newids",
+   "body": "## 연결 이슈\n- Closes #4\n\n## 변경 사항(What)\n- `src/utils/math_utils.py` 추가: `clamp(value, low, high)`, `average(numbers)`\n- `tests/test_math_utils.py` 추가: 두 함수의 단위 테스트\n- `docs/history-cleanup.md` 작성: push 전 `git rebase -i`로 커밋 3개를 2개로 정리한 기록(보너스)\n\n## 변경 이유(Why)\n- 숫자 유틸(범위 제한, 평균)을 공용 모듈로 제공하기 위해\n- docstring 문구만 고친 `fix:` 커밋을 `feat:` 커밋에 fixup으로 합쳐, 리뷰어가 볼 커밋을 기능 1개 + 테스트 1개로 줄이기 위해\n\n## 테스트/검증(How)\n- [x] `python3 -m unittest discover -s tests -t .` 통과 (23개 OK)\n- [x] `python3 -m doctest src/utils/math_utils.py` 통과\n- [x] `python3 -m tools.commit_lint --range origin/main..HEAD` 통과 (커밋 3개 모두 OK)\n- [x] 최신 main 기준 충돌 없음\n\n## 리뷰어에게\n- 특히 봐 줬으면 하는 부분: `average`가 빈 목록 같은 경계 입력을 받았을 때의 동작, `clamp`의 `low > high` 오류 처리\n- `docs/history-cleanup.md`만 보고 같은 정리 과정을 따라 할 수 있는지도 확인 부탁드립니다.\n",
+   "reviews": [
+    {
+     "user": "hyun02063185-AX-beginner",
+     "body": "수정된 내용과 추가된 파일 확인했습니다.\n테스트 실행은 통과되었습니다.\n\nmath_utils.py average 함수가 빈 목록을 받으면 에러 날것 같습니다. ZeroDivionError 확인해 주세요."
+    },
+    {
+     "user": "hyun02063185-AX-beginner",
+     "body": "ZeroDivisionError 소스 수정 확인했습니다. 테스트도 통과했습니다."
+    }
+   ],
+   "review_comments": [],
+   "comments": [
+    {
+     "user": "newids",
+     "body": "5be9e95 에서 반영했습니다"
+    }
+   ],
+   "merged_at": "2026-12-08T08:21:34Z",
+   "merge_commit": "78e715b",
+   "branch": "feature/leader-math-utils",
+   "approved_by": [
+    "hyun02063185-AX-beginner"
+   ],
+   "closes": [
+    4
+   ]
+  },
+  {
+   "number": 20,
+   "title": "Feature/member1 string utils",
+   "author": "hyun02063185-AX-beginner",
+   "body": "## 연결 이슈\n- Closes #7 \n\n## 변경 사항(What)\n- `src/utils/string_utils.py`에 `slugify()` 및 `truncate()` 함수 추가\n- `tests/test_string_utils.py`에 문자열 유틸 함수 단위 테스트 추가\n- `git reset --soft HEAD~1`을 활용한 잘못된 로컬 커밋 복구 실습\n- `docs/troubleshooting-log.md`에 시나리오 2의 해결 과정 및 결과 기록\n\n## 변경 이유(Why)\n- 문자열 정규화 및 길이 제한 기능을 제공하기 위해 문자열 유틸 함수를 구현하였다.\n- 단위 테스트를 통해 각 함수의 동작을 검증하고자 하였다.\n- 실수로 불필요한 파일을 커밋했을 때 기존 작업 내용을 유지하면서 커밋을 취소하고 복구하는 방법을 학습하고자 하였다.\n\n## 테스트/검증(How)\n- [ ] `python3 -m unittest discover -s tests -t .` 통과\n- [ ] `python3 -m doctest src/utils/string_utils.py` 통과\n- [ ] `python3 -m tools.commit_lint --range origin/main..HEAD` 통과\n- [ ] 최종 커밋에 불필요한 `notes.txt`가 포함되지 않았는지 확인\n- [ ] 최신 main과의 병합 충돌 여부 확인\n\n## 리뷰어에게\n- `slugify()` 및 `truncate()` 함수의 동작과 예외 상황에 대한 검토를 부탁드립니다.\n- 단위 테스트가 다양한 입력 조건을 충분히 검증하는지 확인 부탁드립니다.\n- `reset --soft` 실습 기록이 명령어와 실행 결과를 바탕으로 재현 가능하게 작성되었는지 확인 부탁드립니다.",
+   "reviews": [
+    {
+     "user": "ellysuh22",
+     "body": "초안의 truncate(\"hello\", 2)는 max_len보다 긴 'hell...'을 돌려준다. \r\n\r\n```\r\nellysuh@ellysuhui-MacBookAir-2 codyssey-b2-2 % python3 -m unittest discover -s tests -t .\r\n............................F.\r\n======================================================================\r\nFAIL: test_keeps_short_text (tests.test_string_utils.TestTruncate.test_keeps_short_text)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"/Users/ellysuh/Documents/codyssey-b2-2/tests/test_string_utils.py\", line 19, in test_keeps_short_text\r\n    self.assertEqual(truncate(\"git\", 10), \"git\")\r\nAssertionError: 'git...' != 'git'\r\n- git...\r\n+ git\r\n\r\n\r\n----------------------------------------------------------------------\r\nRan 30 tests in 0.001s\r\n\r\nFAILED (failures=1)\r\n\r\n```"
+    },
+    {
+     "user": "ellysuh22",
+     "body": "확인했습니다. "
+    }
+   ],
+   "review_comments": [],
+   "comments": [
+    {
+     "user": "hyun02063185-AX-beginner",
+     "body": "리뷰 의견을 반영하여 max_len이 suffix 길이보다 작은 경우\nValueError를 발생시키도록 수정했습니다."
+    },
+    {
+     "user": "hyun02063185-AX-beginner",
+     "body": "> 초안의 truncate(\"hello\", 2)는 max_len보다 긴 'hell...'을 돌려준다.\n> \n> ```\n> ellysuh@ellysuhui-MacBookAir-2 codyssey-b2-2 % python3 -m unittest discover -s tests -t .\n> ............................F.\n> ======================================================================\n> FAIL: test_keeps_short_text (tests.test_string_utils.TestTruncate.test_keeps_short_text)\n> ----------------------------------------------------------------------\n> Traceback (most recent call last):\n>   File \"/Users/ellysuh/Documents/codyssey-b2-2/tests/test_string_utils.py\", line 19, in test_keeps_short_text\n>     self.assertEqual(truncate(\"git\", 10), \"git\")\n> AssertionError: 'git...' != 'git'\n> - git...\n> + git\n> \n> \n> ----------------------------------------------------------------------\n> Ran 30 tests in 0.001s\n> \n> FAILED (failures=1)\n> ```\n\n확인했습니다 수정본에 적용되었습니다."
+    }
+   ],
+   "merged_at": "2026-12-08T08:58:30Z",
+   "merge_commit": "3a67afc",
+   "branch": "feature/member1-string-utils",
+   "approved_by": [
+    "ellysuh22"
+   ],
+   "closes": [
+    7
+   ]
+  },
+  {
+   "number": 21,
+   "title": "feat: add list utils (chunk, unique)",
+   "author": "ellysuh22",
+   "body": "## 연결 이슈\n- Closes #12\n\n## 변경 사항(What)\n- src/utils/list_utils.py: chunk(size개씩 나누기), unique(순서 유지 중복 제거) 추가\n- tests/test_list_utils.py: 테스트 4개 추가\n- docs/troubleshooting-log.md: 시나리오 4 (stash) 기록\n\n## 변경 이유(Why)\n- 팀 유틸 패키지에 리스트 기능 추가 (T7)\n- 작업 중 리뷰 요청이 왔을 때 stash로 작업을 보관한 절차를 기록하기 위해\n\n## 테스트/검증(How)\n- [x] python3 -m unittest discover -s tests -t . 통과 (22 tests OK)\n- [x] python3 -m doctest src/utils/list_utils.py 통과\n- [x] 커밋 메시지 훅 통과\n\n## 리뷰어에게\n- chunk에 0이나 음수 size가 들어오는 경우를 봐 주세요\n",
+   "reviews": [
+    {
+     "user": "newids",
+     "body": "chunk([1, 2], -1)이 오류 없이 []를 돌려줍니다. size가 0 이하이면 ValueError를 내도록 검사를 추가하고, 그 경우의 테스트도 하나 넣어 주세요."
+    },
+    {
+     "user": "newids",
+     "body": "======================================================================\nERROR: tests.test_list_utils (unittest.loader._FailedTest.tests.test_list_utils)\n----------------------------------------------------------------------\nImportError: Failed to import test module: tests.test_list_utils\nTraceback (most recent call last):\n  File \"/Users/newid/.pyenv/versions/3.13.5/lib/python3.13/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n  File \"/Users/newid/.pyenv/versions/3.13.5/lib/python3.13/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n    ~~~~~~~~~~^^^^^^\n  File \"/Users/newid/orca/codyssey-b2-2/tests/test_list_utils.py\", line 3, in <module>\n    from src.utils.list_utils import chunk, unique\n  File \"/Users/newid/orca/codyssey-b2-2/src/utils/list_utils.py\", line 22, in <module>\n    s\nNameError: name 's' is not defined\n\n\n----------------------------------------------------------------------\nRan 19 tests in 0.001s\n\nFAILED (errors=1)"
+    },
+    {
+     "user": "newids",
+     "body": "정상 동작 확인 하였습니다."
+    }
+   ],
+   "review_comments": [],
+   "comments": [
+    {
+     "user": "ellysuh22",
+     "body": "efb20b2 에서 반영했습니다. 검토바랍니다. 빨리해주세요"
+    },
+    {
+     "user": "ellysuh22",
+     "body": "e84b0a4 반영했습니다. \r\n"
+    }
+   ],
+   "merged_at": "2026-12-08T09:31:24Z",
+   "merge_commit": "48dccfa",
+   "branch": "feature/member2-list-utils",
+   "approved_by": [
+    "newids"
+   ],
+   "closes": [
+    12
+   ]
+  },
+  {
+   "number": 22,
+   "title": "feat: add snake_case to string utils",
+   "author": "hyun02063185-AX-beginner",
+   "body": "\n## 연결 이슈\n- Closes #8\n\n## 변경 사항(What)\n- 문자열 유틸에 `snake_case()` 함수 추가\n- `snake_case()` 함수의 단위 테스트 추가\n- T8에서 진행한 `src/utils/` → `src/toolkit/` 경로 변경에 따른 충돌 해결\n- 변경된 디렉터리 구조에 맞게 테스트 코드의 import 경로 수정\n- `docs/conflict-resolution.md`에 충돌 기록 #2의 해결 과정 및 결과 작성\n\n## 변경 이유(Why)\n- 문자열을 snake_case 형식으로 변환하는 기능을 제공하기 위함이다.\n- 동일한 파일에 대한 내용 수정과 디렉터리 이동 작업이 동시에 진행되었을 때 발생하는 충돌을 경험하고 해결 방법을 학습하기 위함이다.\n- 기존 문자열 유틸 기능과 새롭게 추가한 기능을 모두 유지하면서 팀장의 디렉터리 구조 변경 사항을 반영하기 위함이다.\n\n## 테스트/검증(How)\n- [ ] `python3 -m unittest discover -s tests -t .` 통과\n- [ ] `python3 -m doctest src/toolkit/string_utils.py` 통과\n- [ ] `python3 -m tools.commit_lint --range origin/main..HEAD` 통과\n- [ ] 기존 `slugify()`, `truncate()` 기능 정상 동작 확인\n- [ ] `snake_case()` 기능 정상 동작 확인\n- [ ] 변경된 import 경로 정상 동작 확인\n- [ ] 충돌 해결 및 관련 문서 기록 완료\n\n## 리뷰어에게\n- `snake_case()` 함수의 구현 및 테스트 케이스가 적절한지 검토 부탁드립니다.\n- 디렉터리 이동 과정에서 기존 기능이 누락되지 않았는지 확인 부탁드립니다.\n- 충돌 해결 과정과 기록이 적절하며 재현 가능하게 작성되었는지 검토 부탁드립니다.\n",
+   "reviews": [
+    {
+     "user": "ellysuh22",
+     "body": "PR #22 리뷰했어요! 충돌 해결은 잘 됐고, 승인하겠습니다. "
+    }
+   ],
+   "review_comments": [],
+   "comments": [
+    {
+     "user": "hyun02063185-AX-beginner",
+     "body": "08dd878에서 디렉터리 이름 변경과 소스 내용 수정에 따른 병합 충돌을 해결했습니다.\n새로운 src/toolkit 경로에 기존 기능과 snake_case 함수를 유지하고 테스트 코드의 import 경로를 수정했습니다.\nddda2ed에서 충돌 해결 과정을 문서화했습니다."
+    }
+   ],
+   "merged_at": "2026-12-08T10:01:18Z",
+   "merge_commit": "1145c9f",
+   "branch": "feature/member1-string-utils-snake-case",
+   "approved_by": [
+    "ellysuh22"
+   ],
+   "closes": [
+    8
+   ]
+  },
+  {
+   "number": 23,
+   "title": "refactor: rename utils package to toolkit",
+   "author": "newids",
+   "body": "## 연결 이슈\n- Closes #5\n\n## 변경 사항(What)\n- `src/utils/` → `src/toolkit/` 패키지 이름 변경 (`git mv`, 파일 내용 변경 없음)\n- 테스트 3개(`test_list_utils`, `test_math_utils`, `test_string_utils`)의 import 경로를 `src.toolkit`으로 수정\n- `README.md`의 사용 예시, doctest 명령, 폴더 구조를 새 경로로 수정\n\n## 변경 이유(Why)\n- 패키지 이름을 `toolkit`으로 통일하기 위해 (이슈 #5)\n- 넓은 범위를 건드리는 변경이라, 작업 전에 팀 채널에 공지했습니다\n\n## 테스트/검증(How)\n- [x] `python3 -m unittest discover -s tests -t .` 통과 (35개 OK)\n- [x] `python3 -m doctest src/toolkit/*.py` 통과\n- [x] `python3 -m tools.commit_lint --range origin/main..HEAD` 통과\n- [x] `grep -rn \"src[./]utils\" src tests README.md`: 코드와 README에 옛 경로 참조 없음\n- [x] 최신 main 기준 충돌 없음\n\n## 리뷰어에게\n- **충돌 예고**: 열려 있는 #22(팀원1, snake_case)가 `src/utils/string_utils.py`를 수정합니다. 이 PR이 먼저 병합되면 #22에서 충돌이 납니다(묶음 D 순서: T8 → T9).\n  - 해결 방향: 파일은 **새 경로 `src/toolkit/string_utils.py`**에 두고, #22의 `snake_case` 추가 내용을 그 파일에 옮겨 주세요. 테스트 import도 `src.toolkit`이어야 합니다.\n- `docs/troubleshooting-log.md`에 남은 `src/utils` 경로는 당시 상황을 그대로 적은 기록이라 일부러 수정하지 않았습니다.\n- 특히 봐 줬으면 하는 부분: 옛 경로를 참조하는 곳이 빠진 데가 없는지",
+   "reviews": [
+    {
+     "user": "ellysuh22",
+     "body": "실습을 위해서 바로 승인합니다. "
+    }
+   ],
+   "review_comments": [],
+   "comments": [
+    {
+     "user": "newids",
+     "body": "리뷰 감사합니다. 패키지 이름 변경(src/utils → src/toolkit)은 708b3a2에서 반영했습니다. 이 변경으로 생긴 #22의 충돌은 팀원1이 08dd878에서 새 경로 기준으로 해결했습니다."
+    }
+   ],
+   "merged_at": "2026-12-08T09:44:27Z",
+   "merge_commit": "606ac56",
+   "branch": "feature/leader-rename-utils-package",
+   "approved_by": [
+    "ellysuh22"
+   ],
+   "closes": [
+    5
+   ]
+  },
+  {
+   "number": 24,
+   "title": "feat: add date utils (days_between, is_weekend)",
+   "author": "ellysuh22",
+   "body": "## 연결 이슈\n- Closes #13\n\n## 변경 사항(What)\n- src/toolkit/date_utils.py: days_between, is_weekend 추가 (커밋 877755c)\n- src/toolkit/date_utils.py: format_day_first 추가 (커밋 35c474e)\n- tests/test_date_utils.py: 테스트 추가\n\n## 변경 이유(Why)\n- 팀 유틸 패키지에 날짜 기능 추가 (T10)\n- format_day_first(35c474e)는 T11 revert 실습 재료로 일부러 넣은 커밋입니다. 팀 규칙(ISO 날짜만)에 어긋나서 병합 후 T11에서 git revert로 되돌립니다.\n\n## 테스트/검증(How)\n- [x] python3 -m unittest discover -s tests -t . 통과 (43 tests OK)\n- [x] 새 경로 src/toolkit 사용\n- [x] 커밋 메시지 훅 통과\n\n## 리뷰어에게\n- format_day_first는 revert 실습용이라 이번 PR에서는 그대로 승인 부탁드려요",
+   "reviews": [
+    {
+     "user": "newids",
+     "body": "팀 규칙에 날짜는 ISO 형식만 쓰기로 했는데 이 함수가 필요한가요?"
+    }
+   ],
+   "review_comments": [],
+   "comments": [
+    {
+     "user": "ellysuh22",
+     "body": "좋은 지적 감사합니다. format_day_first(35c474e)는 팀 규칙(ISO 날짜만)에 어긋나서 T11 revert 실습 재료로 넣은 것이고, d06eb56에서 revert했습니다(PR #25)."
+    }
+   ],
+   "merged_at": "2026-12-08T10:22:50Z",
+   "merge_commit": "9a48cf7",
+   "branch": "feature/member2-date-utils",
+   "approved_by": [
+    "newids"
+   ],
+   "closes": [
+    13
+   ]
+  },
+  {
+   "number": 25,
+   "title": "fix: revert day first format function in date utils",
+   "author": "ellysuh22",
+   "body": "## 연결 이슈\n- Closes #14\n\n## 변경 사항(What)\n- 35c474e(format_day_first)를 git revert로 되돌림 → revert 커밋 d06eb56\n- docs/troubleshooting-log.md: 시나리오 3(revert) 기록\n- docs/troubleshooting-log.md: 시나리오 3 자리에 잘못 들어가 있던 stash 기록을 시나리오 4로 이동\n\n## 변경 이유(Why)\n- format_day_first가 팀 규칙(ISO 날짜만)에 어긋남\n- 이미 main에 병합되고 팀원들이 pull한 커밋이라 reset 대신 revert로 기록을 남기며 취소\n\n## 테스트/검증(How)\n- [x] grep -c format_day_first src/toolkit/date_utils.py → 0\n- [x] python3 -m unittest discover -s tests -t . 통과 (42 tests OK)\n- [x] 커밋 메시지 훅 통과\n\n## 리뷰어에게\n- 되돌린 대상이 병합 커밋(9a48cf7)이 아니라 일반 커밋(35c474e)인지 봐 주세요",
+   "reviews": [
+    {
+     "user": "newids",
+     "body": ">git show --no-patch 9a48cf7\ncommit 9a48cf79bac0d674bdcfec80e491702e663e678a (origin/main, origin/HEAD)\nMerge: 1145c9f 35c474e\nAuthor: ellysuh22 <309754256+ellysuh22@users.noreply.github.com>\nDate:   Tue Dec 8 19:22:50 2026 +0900\n\n    Merge pull request #24 from newids/feature/member2-date-utils\n    \n    feat: add date utils (days_between, is_weekend)\n\n>git log --grep='This reverts commit' --format='%h %s%n%b'\nd06eb56 Revert \"feat: add day first format function to date utils\"\nThis reverts commit 35c474e3bcd033b111d8b55e27fffe3937e3e0de.\n\n위의 명령어로 확인하였습니다."
+    }
+   ],
+   "review_comments": [],
+   "comments": [
+    {
+     "user": "ellysuh22",
+     "body": "리뷰 감사합니다. d06eb56에서 35c474e(format_day_first)를 revert했고, 94394c2에서 시나리오 3(revert) 기록과 시나리오 4 위치 정정을 했습니다."
+    }
+   ],
+   "merged_at": "2026-12-08T11:17:15Z",
+   "merge_commit": "72bfad1",
+   "branch": "feature/member2-revert-day-first-format",
+   "approved_by": [
+    "newids"
+   ],
+   "closes": [
+    14
+   ]
+  },
+  {
+   "number": 26,
+   "title": "docs: add git log graph and submission links",
+   "author": "hyun02063185-AX-beginner",
+   "body": "## 연결 이슈\n- Closes #9 \n\n## 변경 사항(What)\n- `SUBMISSION.md` 최종 제출물 인덱스 작성\n- 팀원별 Issue, PR, 코드 리뷰 및 리뷰 반영 기록 정리\n- 팀원별 결과물 기여 커밋 링크 정리\n- 협업 가이드, 충돌 해결 기록, 트러블슈팅 기록 링크 정리\n- `docs/git-log-graph.txt` 생성\n- 보너스 과제 및 미션 증빙 자료 정리\n\n## 변경 이유(Why)\n- 팀 프로젝트의 협업 과정과 결과물을 한 곳에서 확인할 수 있도록 하기 위함이다.\n- 팀원별 기여도와 미션 요구사항 충족 여부를 확인하기 위함이다.\n- Git 히스토리와 협업 기록을 평가 증빙 자료로 제공하기 위함이다.\n\n## 테스트/검증(How)\n- [x] T11 병합 완료 및 최신 main 반영\n- [x] `scripts/export_git_log.sh` 실행 완료 (83줄)\n- [x] `python3 -X utf8 -m tools.check_progress --skip 1` 실행 완료\n- [x] 팀원 3명 모두 최소 PR 및 리뷰 기여도 기준 충족\n- [x] TODO 항목 0개 확인\n- [ ] 전체 단위 테스트 통과\n- [ ] 제출물 링크 유효성 확인\n- [ ] PR별 부족한 리뷰 기록 보완 확인\n- [ ] main 브랜치 보호 규칙 및 증빙 확인\n\n## 리뷰어에게\n- 팀원별 Issue, PR, 리뷰 및 커밋 링크가 정확한지 확인 부탁드립니다.\n- 충돌 해결 2건과 트러블슈팅 4종의 증빙이 적절하게 연결되었는지 검토 부탁드립니다.\n- 최종 제출에 필요한 누락 사항이 없는지 확인 부탁드립니다.",
+   "reviews": [
+    {
+     "user": "ellysuh22",
+     "body": "가이드의 볼 지점 3가지로 확인했습니다.\n\n1) TODO가 남아 있지 않은가: `TODO` 글자는 없지만, 같은 의미의 문구가 4곳 남아 있어요. 6번째 줄 `확인 필요`(팀명), 9번째 줄 `확인 필요`(Branch Protection 증빙), 16번째 줄 `T12 PR 생성 예정`(→ #26), 36번째 줄 `(병합 여부 최종 확인 필요)`(#25는 병합됨).\n2) 내 PR·리뷰 링크: 17번째 줄 팀원2 행의 Issue→PR(#11→#17, #18, #12→#21, #13→#24, #14→#25), 리뷰한 PR(#16, #20, #22, #23), 결과물 커밋(901fd6b, 877755c) 모두 맞게 열립니다.\n3) 리뷰 반영 칸의 코멘트 링크: `[PR #21]`이 PR 첫 화면으로 열려서 실제 코멘트로 가지 않아요. 줄 코멘트로 남겼습니다.\n\n위 부분만 고쳐 주시면 바로 승인할게요!"
+    },
+    {
+     "user": "ellysuh22",
+     "body": "확인했습니다."
+    }
+   ],
+   "review_comments": [
+    {
+     "user": "ellysuh22",
+     "body": "6번째 줄: 제출 문서라 `확인 필요`가 남으면 TODO와 같아요. 팀명을 채워 주세요. 같은 이유로 9번째 줄(Branch Protection 증빙), 16번째 줄(`#9 → T12 PR 생성 예정` → `#9 → #26`), 36번째 줄(`(병합 여부 최종 확인 필요)` 삭제, #25는 72bfad1로 병합됨)도 정리 부탁드려요."
+    },
+    {
+     "user": "ellysuh22",
+     "body": "17번째 줄(팀원2): PR·리뷰·커밋 링크는 모두 맞아요. 다만 리뷰 반영 칸의 `[PR #21]`은 PR 첫 화면으로 열려서 실제 코멘트로 가지 않아요. 코멘트 → 반영 커밋 → 답글이 바로 열리도록 바꿔 주세요.\n예: [팀장 코멘트](https://github.com/newids/codyssey-b2-2/pull/21#pullrequestreview-6237287226) → [efb20b2](../../commit/efb20b2c8d201dd0e53b4f16b86a1676f0364b23), [e84b0a4](../../commit/e84b0a4) → [답글](https://github.com/newids/codyssey-b2-2/pull/21#issuecomment-7512501648)\n15, 16번째 줄의 리뷰 반영 칸도 같은 방식이면 좋겠습니다."
+    }
+   ],
+   "comments": [
+    {
+     "user": "ellysuh22",
+     "body": "1. 덜 쓴 칸이 남아 있는가? → ❌ 있음\r\n\r\n제출 문서인데 \"나중에 채울게요\"라는 뜻의 문구가 4군데 남아 있습니다.\r\n\r\n팀명: \"확인 필요\" → 팀 이름이 아직 없음\r\n보호 설정 증빙: \"확인 필요\" → 스크린샷이 아직 없음\r\n팀원1 칸: \"T12 PR 생성 예정\" → 이미 #26으로 만들었으니 번호로 바꿔야 함\r\nrevert PR: \"병합 여부 확인 필요\" → 이미 병합됐으니 지워야 함\r\n\r\n2. 내(팀원2) 칸의 링크가 맞는가? → ✅ 맞음\r\n내 PR 번호, 내가 리뷰한 PR 번호, 내 코드 커밋 링크를 하나씩 대조해 봤는데 전부 정확합니다.\r\n\r\n3. \"리뷰 반영\" 링크를 누르면 해당 코멘트가 바로 보이는가? → ❌ 안 보임\r\n\r\n\"리뷰 반영\" 칸은 **\"팀장이 지적함 → 내가 고침\"**을 보여 주는 증거입니다. 그런데 지금 링크를 누르면 PR 첫 화면만 나오고, 팀장의 지적 코멘트로 바로 가지 않습니다. 그래서 코멘트로 바로 가는 링크와, 고친 커밋 2개(efb20b2, e84b0a4)를 넣어 달라고 했습니다."
+    }
+   ],
+   "merged_at": "2026-12-08T11:54:51Z",
+   "merge_commit": "4f203b0",
+   "branch": "feature/member1-submission-index",
+   "approved_by": [
+    "ellysuh22"
+   ],
+   "closes": [
+    9
+   ]
+  },
+  {
+   "number": 27,
+   "title": "docs: correct github id of leader",
+   "author": "newids",
+   "body": "## 연결 이슈\n- Refs: #10 \n\n## 변경 사항(What)\n- @newids 아이디 오타 수정\n\n## 변경 이유(Why)\n- 오타\n\n## 테스트/검증(How)\n- [ ] `python3 -m unittest discover -s tests -t .` 통과\n- [ ] `python3 -m tools.commit_lint --range origin/main..HEAD` 통과\n- [ ] 최신 main을 merge 받아 충돌 없음 (충돌 있었다면 `docs/conflict-resolution.md`에 기록)\n\n## 리뷰어에게\n- 특히 봐 줬으면 하는 부분: 오타 없는지 확인\n",
+   "reviews": [
+    {
+     "user": "ellysuh22",
+     "body": "확인했습니다."
+    }
+   ],
+   "review_comments": [],
+   "comments": [],
+   "merged_at": "2026-12-08T12:16:41Z",
+   "merge_commit": "8276d27",
+   "branch": "feature/leader-fix-github-id",
+   "approved_by": [
+    "ellysuh22"
+   ],
+   "closes": []
+  }
+ ]
+}

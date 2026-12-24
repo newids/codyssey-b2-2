@@ -62,6 +62,7 @@ tools/         커밋 메시지 검사기, 진행 상황 점검기
 docs/          협업 문서 3종 + 히스토리 증빙
 team/          팀 구성과 역할
 scripts/       저장소 설정, 시연, 예행연습 스크립트
+demo/          평가용 시연 재생기, 미션 과정 모션 그래픽 (demo/README.md)
 mission/       미션 수행 자료 (가이드, 학습 자료, 평가 준비물, 답변서, 실습 재료)
 .github/       PR·이슈 템플릿, CODEOWNERS
 ```

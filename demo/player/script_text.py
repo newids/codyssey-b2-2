@@ -1,0 +1,106 @@
+"""재생기에 나오는 설명. 시연 대본(mission/prep/demo-script.md)과 답변서의 내용을 단계별로 나눠 적었다.
+
+CUES의 한 줄은 시연 스크립트의 명령 하나와 순서대로 짝을 이룬다.
+(명령에 들어 있어야 하는 말, 지금 일어나는 일, 말할 것, 볼 곳, 단계 이름)
+볼 곳: graph(커밋 그래프), tree(작업 폴더와 스테이지), file(파일 내용), ptr(포인터 파일), cmd(출력)
+단계 이름은 평가 질문에서 바로 찾아갈 때 쓴다.
+"""
+
+ROLES = {"newids": "leader", "hyun02063185-AX-beginner": "member1", "ellysuh22": "member2"}
+ROLE_NAMES = {"leader": "팀장", "member1": "팀원1", "member2": "팀원2"}
+
+CUES = {
+    "demo_branch_pointer": [
+        ("git init", "연습용 저장소를 새로 만듭니다.", "시연은 임시 폴더에서 하므로 팀 저장소는 바뀌지 않습니다.", "cmd", ""),
+        ("feat: add first app file", "첫 커밋을 만들었습니다.", "main이라는 이름이 이 커밋을 가리킵니다.", "graph", ""),
+        ("cat .git/HEAD", "HEAD 파일에는 지금 있는 브랜치 이름이 들어 있습니다.", "HEAD는 커밋이 아니라 main 브랜치를 가리킵니다.", "ptr", "head"),
+        ("cat .git/refs/heads/main", "main 파일에는 커밋 해시 한 줄만 들어 있습니다.", "브랜치는 커밋 해시 한 줄이 든 파일입니다.", "ptr", "pointer"),
+        ("git switch -qc", "브랜치를 만들고 그 브랜치로 옮겼습니다.", "커밋은 그대로 하나이고, 이름표만 하나 늘었습니다.", "graph", "branch"),
+        ("cat .git/refs/heads/feature", "새 브랜치 파일에도 main과 같은 해시가 들어 있습니다.", "파일을 복사하지 않으므로 브랜치는 바로 만들어집니다.", "ptr", ""),
+        ("cat .git/HEAD", "HEAD가 새 브랜치를 가리킵니다.", "이제 커밋하면 새 브랜치가 움직입니다.", "ptr", ""),
+        ("feat: append second line", "커밋하자 새 브랜치만 앞으로 갔습니다.", "main은 원래 자리에 남아 있습니다.", "graph", "move"),
+        ("echo main=", "main의 해시는 처음과 같습니다.", "다른 브랜치에서 한 커밋은 main에 영향을 주지 않습니다.", "ptr", ""),
+        ("echo feature=", "새 브랜치의 해시는 방금 만든 커밋을 가리킵니다.", "두 파일의 값이 달라졌습니다. 이제 두 브랜치는 서로 다른 커밋을 가리킵니다.", "ptr", ""),
+        ("git log", "그래프로 보면 커밋 두 개가 한 줄로 이어져 있습니다.", "병합은 갈라진 두 포인터를 다시 하나로 모으는 일입니다.", "graph", ""),
+    ],
+    "demo_conflict": [
+        ("git init", "연습용 저장소를 새로 만듭니다.", "우리 팀이 겪은 충돌 두 가지를 짧은 예제로 다시 만듭니다.", "cmd", ""),
+        ("chore: add project skeleton", "두 사람이 함께 출발할 커밋입니다.", "이 시점의 main에서 두 브랜치가 갈라집니다.", "graph", ""),
+        ("feature/member1-branch-rule", "팀원1이 브랜치를 만듭니다.", "팀원1은 브랜치 이름에 사람 이름을 넣으려고 합니다.", "graph", ""),
+        ("require member name", "팀원1이 형식 줄을 고쳐 커밋했습니다.", "형식을 '이름-주제'로 바꿨습니다.", "file", ""),
+        ("feature/member2-branch-rule", "팀원2도 같은 main에서 브랜치를 만듭니다.", "팀원1의 수정은 아직 모릅니다.", "graph", ""),
+        ("require issue number", "팀원2가 같은 줄을 다르게 고쳤습니다.", "형식을 '주제-이슈번호'로 바꿨습니다. 같은 줄을 두 사람이 고쳤습니다.", "file", "samehunk"),
+        ("Merge pull request #3", "팀원1의 PR이 먼저 병합됐습니다.", "이제 main의 형식 줄은 팀원1이 고친 내용입니다.", "graph", ""),
+        ("git switch -q feature/member2", "팀원2가 자기 브랜치로 돌아옵니다.", "충돌은 main이 아니라 내 브랜치에서 풉니다.", "graph", ""),
+        ("git merge main", "최신 main을 합치자 충돌이 났습니다.", "rebase 대신 merge를 써서 강제 푸시가 필요 없습니다.", "tree", "conflict1"),
+        ("cat docs/CONTRIBUTING.md", "Git이 두 내용을 모두 남기고 표시해 둡니다.", "HEAD부터 등호 줄까지가 내 브랜치, 그 아래가 main에서 들어온 팀원1의 내용입니다.", "file", "markers"),
+        ("grep -c", "두 의도를 한 줄에 합치고 표시를 모두 지웠습니다.", "실제로는 팀원1과 이야기해 형식은 팀원1 것을 쓰고, 이슈 번호는 PR 본문의 Closes로 잇기로 했습니다.", "file", "resolve"),
+        ("resolve branch rule conflict", "병합 커밋으로 해결을 마쳤습니다.", "부모가 둘인 커밋이라 누구의 변경이 합쳐졌는지 기록에 남습니다.", "graph", ""),
+        ("git log", "갈라졌던 두 줄이 다시 만났습니다.", "실제 기록은 PR #17과 conflict-resolution.md의 기록 #1에 있습니다.", "graph", ""),
+        ("git mv src/utils src/toolkit", "두 번째 충돌입니다. 팀장이 폴더 이름을 바꿉니다.", "src/utils를 src/toolkit으로 옮겼습니다.", "tree", "rename"),
+        ("refactor: rename utils", "팀장이 테스트의 import 경로도 고쳐 커밋했습니다.", "이름을 바꾸면 그 이름을 쓰는 곳도 함께 고쳐야 합니다.", "file", ""),
+        ("feature/member1-snake-case", "팀원1은 옛 폴더가 있는 main에서 출발합니다.", "팀장의 변경은 아직 병합되지 않았습니다.", "graph", ""),
+        ("feat: add snake_case", "팀원1이 옛 경로의 파일에 함수를 추가했습니다.", "테스트의 import 줄에도 snake_case를 넣었습니다.", "file", ""),
+        ("Merge pull request #9", "이름을 바꾼 PR이 먼저 병합됐습니다.", "main에는 이제 src/utils가 없습니다.", "graph", ""),
+        ("git switch -q feature/member1", "팀원1이 자기 브랜치로 돌아옵니다.", "여기에는 아직 src/utils가 있습니다.", "graph", ""),
+        ("git merge main", "합치자 테스트 파일에서 충돌이 났습니다.", "한쪽은 이름 변경, 한쪽은 내용 수정이라 간단히 하나만 고를 수 없는 충돌입니다.", "tree", "conflict2"),
+        ("git status", "소스 파일은 Git이 알아서 새 경로로 옮겼습니다.", "R은 이름 변경, UU는 직접 풀어야 하는 충돌입니다.", "tree", ""),
+        ("cat tests/test_string_utils.py", "import 줄에서 경로와 함수 목록이 부딪혔습니다.", "한쪽만 고르면 없는 경로를 부르거나 snake_case를 빠뜨려 테스트가 깨집니다.", "file", "markers2"),
+        ("ls src/utils", "새 경로와 새 함수를 한 줄에 합쳤습니다.", "옛 폴더가 남아 있지 않은 것도 확인합니다.", "file", "resolve2"),
+        ("grep -n snake_case", "충돌 표시가 없던 파일도 확인합니다.", "Git이 자동으로 합쳤다고 동작까지 맞는 것은 아니므로 grep과 테스트로 확인합니다.", "cmd", ""),
+        ("resolve rename conflict", "두 번째 충돌도 병합 커밋으로 마쳤습니다.", "실제 기록은 PR #22와 기록 #2에 있습니다.", "graph", ""),
+        ("git log", "팀장의 이름 변경과 팀원1의 함수가 모두 남았습니다.", "이름 변경은 미리 알리고, 병합하면 모두 main을 바로 받아 예방합니다.", "graph", "prevent"),
+    ],
+    "demo_troubleshooting": [
+        ("git init", "원격 저장소와 내 저장소를 만듭니다.", "push했는지에 따라 쓸 명령이 달라지므로 원격도 함께 둡니다.", "cmd", ""),
+        ("chore: add readme", "첫 커밋을 원격에 올렸습니다.", "origin/main은 원격에 올라간 커밋의 위치입니다.", "graph", ""),
+        ("feat: add clmap", "팀장이 커밋 메시지에 오타를 냈습니다.", "clamp를 clmap으로 적었습니다. 아직 push하지 않았습니다.", "graph", ""),
+        ("git log", "로그에 오타가 그대로 보입니다.", "지금 해시를 기억해 두세요.", "cmd", ""),
+        ("--amend", "마지막 커밋을 새 커밋으로 바꿨습니다.", "push 전 마지막 커밋의 메시지를 고쳤습니다.", "graph", "amend"),
+        ("git log", "메시지와 함께 해시도 바뀌었습니다.", "해시가 바뀌므로 push한 뒤에는 amend를 쓰지 않습니다.", "cmd", "amendlog"),
+        ("feat: add slugify and fix readme typo", "팀원1이 관련 없는 두 변경을 한 커밋에 넣었습니다.", "함수 추가와 오타 수정은 따로 남겨야 합니다.", "graph", ""),
+        ("git reset --soft", "커밋만 취소하고 변경은 스테이지에 남겼습니다.", "작성한 코드는 하나도 잃지 않습니다.", "tree", "reset"),
+        ("git status", "두 파일이 모두 스테이지에 있습니다.", "왼쪽 칸의 글자가 스테이지 상태입니다. A는 추가, M은 수정입니다.", "tree", ""),
+        ("git restore --staged", "README를 빼고 함수만 먼저 커밋했습니다.", "스테이지에서 뺀 README는 작업 폴더에 남아 있습니다.", "tree", ""),
+        ("docs: fix typo", "오타 수정은 두 번째 커밋으로 남겼습니다.", "커밋 하나에 목적도 하나입니다.", "graph", ""),
+        ("git log", "섞였던 커밋이 둘로 나뉘었습니다.", "나만 가진 커밋이라 reset을 써도 다른 사람에게 영향이 없습니다.", "graph", ""),
+        ("feat: change date format", "팀원2의 잘못된 커밋이 원격까지 올라갔습니다.", "이미 다른 팀원이 받았을 수 있습니다.", "graph", ""),
+        ("git revert", "반대 내용의 새 커밋으로 취소했습니다.", "공유된 커밋이라 reset 대신 revert로 되돌렸습니다.", "graph", "revert"),
+        ("git push", "일반 push로 원격에 올렸습니다.", "원래 커밋도 남아 있어 언제 넣고 언제 취소했는지 볼 수 있습니다. 실제로는 PR #25를 거쳤습니다.", "graph", ""),
+        ("echo 'def chunk()", "팀원2가 함수를 작성하는 중입니다.", "아직 끝나지 않아 커밋하기 애매합니다.", "tree", ""),
+        ("git stash push", "하던 작업을 stash에 넣었습니다.", "작성 중에 리뷰 요청이 와서 작업을 치워 두었습니다.", "tree", "stash"),
+        ("git stash list", "작업 폴더가 깨끗해졌습니다.", "작업은 stash 목록에 이름과 함께 남아 있습니다.", "tree", ""),
+        ("git switch -q feature/member1", "팀원1의 브랜치를 보고 돌아왔습니다.", "작업 폴더가 깨끗해서 안전하게 옮겨 다닐 수 있습니다.", "graph", ""),
+        ("git stash pop", "넣어 둔 작업을 다시 꺼냈습니다.", "pop은 작업을 지금 있는 브랜치에 꺼내므로 위치를 먼저 확인합니다.", "tree", "pop"),
+        ("feat: add chunk function", "보너스입니다. 커밋 두 개를 만들었습니다.", "기능을 넣은 커밋과 이를 바로 고친 커밋입니다.", "graph", ""),
+        ("git log", "리뷰어에게는 커밋 하나로 보여 주는 편이 낫습니다.", "아직 push하지 않은 내 브랜치라 정리할 수 있습니다.", "cmd", ""),
+        ("git rebase", "두 커밋을 하나로 합쳤습니다.", "커밋이 새로 만들어져 해시가 바뀝니다. 공유한 브랜치에서는 하지 않습니다.", "graph", "rebase"),
+        ("git log", "히스토리가 한 줄로 정리됐습니다.", "실제로는 팀장이 math_utils 브랜치에서 했고 history-cleanup.md에 기록했습니다.", "graph", ""),
+    ],
+}
+
+# (평가 질문 번호, 먼저 답하는 사람, 답의 핵심, 이동할 단계). 질문 문장은 평가 문서에서 읽는다.
+ANSWERS = (
+    ("1-1", "leader", "저장소 1개에 팀원1과 팀원2를 Collaborator로 초대했습니다(옵션 B).", "team"),
+    ("1-2", "leader", "보호 규칙에 따라 PR과 승인 1명이 필요하고, 관리자도 예외가 아닙니다.", "rules"),
+    ("1-3", "member1", "PR 본문의 Closes #n이 이슈와 PR을 잇습니다.", "issue"),
+    ("1-4", "member1", "세 사람 모두 PR을 2개 이상 병합했고 SUBMISSION.md에 링크가 있습니다.", "members"),
+    ("1-5", "member1", "세 사람 모두 남의 PR을 2개 이상 리뷰하고 자기 PR의 리뷰에 답했습니다.", "members"),
+    ("1-6", "member2", "#1은 같은 줄 수정, #2는 이름 변경과 내용 수정이 겹친 비자명 충돌입니다.", "conflict2"),
+    ("1-7", "leader", "amend는 팀장, reset은 팀원1, stash와 revert는 팀원2가 수행했습니다.", "amend"),
+    ("1-8", "leader", "문서 3종이 docs/에 있고, CONTRIBUTING은 세 사람이 절을 나눠 썼습니다.", "sections"),
+    ("2-1", "leader", "목적이 하나이고, 혼자 병합돼도 main이 깨지지 않고, 한 번에 리뷰할 수 있는 크기로 나눴습니다.", "merges"),
+    ("2-2", "member2", "PR 템플릿에 Closes, What, Why, How 칸이 미리 들어 있습니다.", "body"),
+    ("2-3", "member2", "파일과 줄을 근거로 한 코멘트를 1개 이상 남기고, 작성자는 반영한 커밋으로 답합니다.", "comment"),
+    ("2-4", "leader", "팀에 알리고, 내 브랜치에서 merge로 풀고, 같은 PR에 기록했습니다.", "resolve"),
+    ("2-5", "member1", "참여자, 상황, 명령, 결과, 이유, 관련 PR을 고정 항목으로 두었습니다. 상황에는 push 여부를 꼭 적습니다.", "amendlog"),
+    ("3-1", "leader", "모든 브랜치가 main에서 출발하므로 main이 깨지면 모든 작업이 깨진 채 시작합니다.", "tests"),
+    ("3-2", "leader", "병합 전에 다른 사람이 확인하고, 작성자와 승인자, 논의가 PR에 남습니다.", "approve"),
+    ("3-3", "member1", "요구, 변경, 커밋이 이어지고, 병합하면 이슈가 자동으로 닫힙니다.", "closed"),
+    ("3-4", "member2", "reset은 강제 푸시가 필요해 팀원의 기록과 어긋납니다. revert는 기록을 남기며 취소합니다.", "revert"),
+    ("3-5", "member1", "위쪽은 내 브랜치, 아래쪽은 들어오는 내용입니다. 의도가 양립하면 둘 다 살립니다.", "markers2"),
+    ("4-1", "leader", "이슈, 최신 main에서 브랜치, 최소 수정, PR, 승인, 병합 순서입니다. 급해도 보호 규칙은 끄지 않습니다.", "issue"),
+    ("4-2", "member1", "공유된 커밋은 고치지 않고 PR 설명으로 보완합니다. 이후에는 commit-msg 훅으로 막습니다.", "lintfail"),
+    ("4-3", "member2", "누가 어디를 고쳤는지 기록으로 원인을 찾고, 담당을 나누고 main을 자주 받습니다.", "samehunk"),
+    ("4-4", "leader", "해시가 바뀌어 같은 브랜치를 받은 팀원과 어긋납니다. push 전 내 브랜치에서만 합니다.", "rebase"),
+)
