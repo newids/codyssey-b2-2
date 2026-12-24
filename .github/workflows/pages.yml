@@ -1,0 +1,62 @@
+# 시연 재생기와 모션 그래픽을 GitHub Pages에 배포한다.
+# walkthrough.mp4는 저장소에 두지 않고 여기서 녹화한다. 화면과 소리가 그대로면 캐시에 있는 영상을 쓴다.
+# 저장소 Settings > Pages > Source를 "GitHub Actions"로 한 번 설정해야 한다.
+name: Deploy demo
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "demo/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      # 테스트가 병합 기록을 읽으므로 전체 기록을 받는다
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      # 페이지가 지금의 스크립트와 문서로 만든 최신 파일인지도 여기서 확인된다
+      - name: Run tests
+        run: python3 -m unittest discover -s tests -t .
+      - name: Restore recorded video
+        id: video
+        uses: actions/cache@v6
+        with:
+          path: demo/video/walkthrough.mp4
+          key: walkthrough-${{ hashFiles('demo/video/index.html', 'demo/video/record_film.py', 'demo/video/walkthrough.m4a') }}
+      - name: Record video
+        if: steps.video.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq ffmpeg
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install -q playwright==1.66.1
+          "$RUNNER_TEMP/venv/bin/playwright" install --with-deps chromium
+          "$RUNNER_TEMP/venv/bin/python" -m demo.video.record_film
+      - name: Prepare site
+        run: |
+          mkdir -p _site/player _site/video
+          cp demo/player/index.html _site/player/
+          cp demo/video/index.html demo/video/walkthrough.m4a demo/video/walkthrough.mp4 _site/video/
+          echo '<!DOCTYPE html><meta charset="utf-8"><title>B2-2 시연</title><meta http-equiv="refresh" content="0;url=player/"><a href="player/">시연 재생기</a> <a href="video/">모션 그래픽</a>' > _site/index.html
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
