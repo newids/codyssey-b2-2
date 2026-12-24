@@ -18,8 +18,9 @@ footer{padding:12px 24px 16px;display:grid;gap:10px}
 #track b{display:block;height:100%;width:0;background:var(--ink)}
 #track [aria-current=true]{color:var(--ink)}
 #keys{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-#keys button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:600 15px var(--sans);cursor:pointer}
-#keys button:hover{background:#eff3f5}
+#keys button,#keys a{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:600 15px var(--sans);cursor:pointer}
+#keys a{display:inline-flex;align-items:center;text-decoration:none}#keys .repo{padding:0 10px}
+#keys button:hover,#keys a:hover{background:#eff3f5}
 #keys #play{min-width:104px;background:var(--ink);border-color:var(--ink);color:#fff}
 #start{position:absolute;top:24%;right:10%;min-height:64px;padding:0 32px;border:0;border-radius:32px;background:#fff;color:var(--ink);font:700 22px var(--sans);cursor:pointer}
 #start:hover{background:#eff3f5}
@@ -37,7 +38,7 @@ footer{padding:12px 24px 16px;display:grid;gap:10px}
 <audio id="sound" src="walkthrough.m4a" preload="auto"></audio>
 <footer>
 <nav id="track" aria-label="장면 이동"></nav>
-<div id="keys"><button id="play">재생</button><button id="prev">이전 장면</button><button id="next">다음 장면</button><button id="mute" aria-pressed="false">소리 끄기</button><button id="full">전체 화면</button><span id="time"></span></div>
+<div id="keys"><button id="play">재생</button><button id="prev">이전 장면</button><button id="next">다음 장면</button><button id="mute" aria-pressed="false">소리 끄기</button><button id="full">전체 화면</button><span id="time"></span><a href="../player/index.html">시연 재생기</a><a class="repo" href="https://github.com/newids/codyssey-b2-2" target="_blank" rel="noopener" aria-label="GitHub 저장소 (새 탭)" title="GitHub 저장소"><svg viewBox="0 0 16 16" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a></div>
 </footer>
 <p id="live" class="sr" aria-live="polite"></p>
 <script>

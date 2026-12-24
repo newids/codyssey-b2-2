@@ -7,9 +7,11 @@
 | [player/index.html](player/index.html) | 평가 시연 | [시연 대본](../mission/prep/demo-script.md) 6단계를 명령 하나씩 재생한다 |
 | [video/index.html](video/index.html) | 시작 전 소개 | 미션 수행 과정과 결과를 2분 10초 영상으로 보여 준다. 음악, 효과음, 나레이션이 나온다 |
 
+두 화면은 서로 이어지는 링크와 저장소 링크(GitHub 아이콘)가 있어 오갈 수 있다.
+
 웹 주소는 `main`에 병합되어 배포가 끝나면 열린다.
 
-- 시연 재생기: https://newids.github.io/codyssey-b2-2/player/
+- 시연 재생기: https://newids.github.io/codyssey-b2-2/ (`player/`로 이동한다)
 - 모션 그래픽: https://newids.github.io/codyssey-b2-2/video/
 - 영상 파일: https://newids.github.io/codyssey-b2-2/video/walkthrough.mp4
 

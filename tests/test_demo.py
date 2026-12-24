@@ -137,6 +137,15 @@ class FilmTest(unittest.TestCase):
         self.assertTrue(build_film.TARGET.read_text(encoding="utf-8") == build_film.render(FILM), "python3 -m demo.video.build_film 을 다시 실행하세요")
 
 
+class LinkTest(unittest.TestCase):
+    def test_pages_link_to_each_other_and_to_the_repository(self):
+        for page, other in ((build_player.TARGET, "../video/index.html"), (build_film.TARGET, "../player/index.html")):
+            with self.subTest(page=page.parent.name):
+                links = re.findall(r'<a [^>]*href="([^"]+)"', page.read_text(encoding="utf-8").split("<script>")[0])
+                self.assertEqual(links, [other, "https://github.com/newids/codyssey-b2-2"])
+                self.assertTrue((page.parent / other).resolve().is_file())
+
+
 @unittest.skipUnless(sync_playwright, "Playwright가 없어 브라우저 확인을 건너뜁니다")
 class BrowserTest(unittest.TestCase):
     def errors_after(self, path, script):

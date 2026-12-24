@@ -22,7 +22,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-he
 #app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 header{display:flex;align-items:center;gap:8px 20px;padding:10px 24px;background:#11151c;color:#fff}
 header h1{font-size:19px;font-weight:700}header p{font-size:15px;color:#c3ccd6;margin-right:auto}
-header button{border:1px solid #ffffff66;padding:0 16px;font-weight:600}header button:hover{background:#ffffff1f}
+header button,header a{border:1px solid #ffffff66;padding:0 16px;font-weight:600}header a{display:inline-flex;align-items:center;min-height:44px;border-radius:8px;color:#fff;text-decoration:none;white-space:nowrap}header .repo{padding:0 10px}header button:hover,header a:hover{background:#ffffff1f}header :focus-visible{outline-color:#98a6ff}
 main{display:grid;grid-template-columns:minmax(0,34fr) minmax(0,66fr);min-height:0}
 /* 왼쪽: 터미널 또는 열어 둘 화면 */
 #left{background:var(--zone);padding:18px 24px;display:flex;flex-direction:column;gap:12px;min-height:0}
@@ -88,14 +88,14 @@ dialog .top{position:sticky;top:0;background:var(--bg);display:flex;justify-cont
 #qs{padding:8px 24px 24px}#qs h3{margin:16px 0 4px;font-size:17px}#qs button{display:grid;grid-template-columns:3em minmax(0,1fr) auto;gap:12px;width:100%;text-align:left;padding:10px;align-items:center}#qs button:hover{background:var(--zone)}#qs code{font:600 16px var(--mono)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-height:820px){#right{padding-top:12px;gap:10px}#cap{min-height:84px}#cap h2{font-size:22px}#cap p{font-size:16px;margin-top:4px}.pane{padding:8px 14px}.code{font-size:14px}.line li{min-height:88px;padding:10px}.card{padding:18px}}
-@media(max-width:1000px){#app{height:auto;min-height:100%}main{grid-template-columns:minmax(0,1fr)}#log{display:none}#right{min-height:640px}.line{grid-template-columns:repeat(3,minmax(0,1fr))}.cards{grid-template-columns:1fr}header p{display:none}header h1{margin-right:auto}#time button{font-size:0}.steps{grid-template-columns:repeat(3,1fr)}#stage.git{grid-template-rows:300px auto}#stage .low{grid-template-columns:1fr}footer{position:sticky;bottom:0;background:var(--bg)}}
+@media(max-width:1000px){#app{height:auto;min-height:100%}main{grid-template-columns:minmax(0,1fr)}#log{display:none}#right{min-height:640px}.line{grid-template-columns:repeat(3,minmax(0,1fr))}.cards{grid-template-columns:1fr}header{flex-wrap:wrap}header p{display:none}header h1{margin-right:auto}#time button{font-size:0}.steps{grid-template-columns:repeat(3,1fr)}#stage.git{grid-template-rows:300px auto}#stage .low{grid-template-columns:1fr}footer{position:sticky;bottom:0;background:var(--bg)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .still *{animation:none!important;transition:none!important}
 </style>
 </head>
 <body>
 <div id="app">
-<header><h1>B2-2 시연 재생기</h1><p>세 사람의 Git 협업을 대본 순서대로 재생합니다</p><button id="openq">평가 질문 찾기 (Q)</button></header>
+<header><h1>B2-2 시연 재생기</h1><p>세 사람의 Git 협업을 대본 순서대로 재생합니다</p><button id="openq">평가 질문 찾기 (Q)</button><a href="../video/index.html">가이드 영상</a><a class="repo" href="https://github.com/newids/codyssey-b2-2" target="_blank" rel="noopener" aria-label="GitHub 저장소 (새 탭)" title="GitHub 저장소"><svg viewBox="0 0 16 16" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a></header>
 <main>
 <section id="left" aria-label="명령과 출력"><h2 id="sect"></h2><div id="log" aria-hidden="true"></div><div id="cmd"></div></section>
 <section id="right" aria-label="설명과 상태">
