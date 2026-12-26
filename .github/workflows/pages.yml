@@ -1,5 +1,5 @@
 # 시연 재생기와 모션 그래픽을 GitHub Pages에 배포한다.
-# walkthrough.mp4는 저장소에 두지 않고 여기서 녹화한다. 화면과 소리가 그대로면 캐시에 있는 영상을 쓴다.
+# walkthrough.mp4와 evaluation.mp4는 저장소에 두지 않고 여기서 녹화한다. 화면과 소리가 그대로면 캐시에 있는 영상을 쓴다.
 # 저장소 Settings > Pages > Source를 "GitHub Actions"로 한 번 설정해야 한다.
 name: Deploy demo
 
@@ -40,21 +40,34 @@ jobs:
         with:
           path: demo/video/walkthrough.mp4
           key: walkthrough-${{ hashFiles('demo/video/index.html', 'demo/video/record_film.py', 'demo/video/walkthrough.m4a') }}
-      - name: Record video
-        if: steps.video.outputs.cache-hit != 'true'
+      # 공통으로 쓰는 그리기 도구(film_engine.js)는 stage.html 안에 들어 있다
+      - name: Restore recorded evaluation video
+        id: evaluation
+        uses: actions/cache@v6
+        with:
+          path: demo/evaluation/evaluation.mp4
+          key: evaluation-${{ hashFiles('demo/evaluation/stage.html', 'demo/evaluation/*.py', 'demo/evaluation/voice/**', 'demo/video/record_film.py', 'demo/video/sound.py', 'demo/video/narration.py') }}
+      - name: Install recorder
+        if: steps.video.outputs.cache-hit != 'true' || steps.evaluation.outputs.cache-hit != 'true'
         run: |
           sudo apt-get update -q
           sudo apt-get install -yq ffmpeg
           python3 -m venv "$RUNNER_TEMP/venv"
-          "$RUNNER_TEMP/venv/bin/pip" install -q playwright==1.66.1
+          "$RUNNER_TEMP/venv/bin/pip" install -q playwright==1.66.1 numpy==2.4.6
           "$RUNNER_TEMP/venv/bin/playwright" install --with-deps chromium
-          "$RUNNER_TEMP/venv/bin/python" -m demo.video.record_film
+      - name: Record video
+        if: steps.video.outputs.cache-hit != 'true'
+        run: '"$RUNNER_TEMP/venv/bin/python" -m demo.video.record_film'
+      - name: Record evaluation video
+        if: steps.evaluation.outputs.cache-hit != 'true'
+        run: '"$RUNNER_TEMP/venv/bin/python" -m demo.evaluation.record_evaluation'
       - name: Prepare site
         run: |
-          mkdir -p _site/player _site/video
+          mkdir -p _site/player _site/video _site/evaluation
           cp demo/player/index.html _site/player/
           cp demo/video/index.html demo/video/walkthrough.m4a demo/video/walkthrough.mp4 _site/video/
-          echo '<!DOCTYPE html><meta charset="utf-8"><title>B2-2 시연</title><meta http-equiv="refresh" content="0;url=player/"><a href="player/">시연 재생기</a> <a href="video/">모션 그래픽</a>' > _site/index.html
+          cp demo/evaluation/index.html demo/evaluation/evaluation.mp4 demo/evaluation/chapters.json _site/evaluation/
+          echo '<!DOCTYPE html><meta charset="utf-8"><title>B2-2 시연</title><meta http-equiv="refresh" content="0;url=player/"><a href="player/">시연 재생기</a> <a href="video/">모션 그래픽</a> <a href="evaluation/">평가 답변 영상</a>' > _site/index.html
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site

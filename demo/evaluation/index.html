@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>B2-2 Git 협업 평가 답변 영상</title>
+<meta name="description" content="B2-2 Git 협업 미션의 평가 질문 22개에 저장소 기록으로 답하는 모션 그래픽 영상. 질문별로 이동하고 답변을 글로 읽을 수 있다.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#eff3f5;--panel:#fff;--line:#c6d0d9;--ink:#11151c;--mute:#525d69;--sky:#0f766a;--tint:#cfe7e2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p,ul{margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit;background:none;border:1px solid transparent;border-radius:8px;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding:8px 24px}
+header h1{font-size:20px;line-height:1.2;margin-right:auto}
+#links{display:flex;align-items:center;gap:4px}
+#links a{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 10px;border-radius:8px;color:inherit;font-weight:500;white-space:nowrap;text-underline-offset:4px}
+#links a:hover{background:#fff}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,400px);gap:20px;padding:0 24px 24px}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px}
+#missing{padding:12px 16px;margin-top:12px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+#chapters{display:grid;gap:12px;margin-top:16px}
+#chapters h3{font-size:15px;font-weight:600;color:var(--mute);margin-bottom:4px}
+#chapters div div{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:6px}
+#chapters button{min-height:44px;padding:6px 12px;text-align:left;border-color:var(--line);line-height:1.35}
+#chapters button:hover,#answer button:hover{background:var(--panel)}
+#chapters b{font:600 15px "IBM Plex Mono",Menlo,Consolas,monospace;color:var(--sky);margin-right:8px}
+#chapters [aria-current=true],#answer [aria-current=true]{background:var(--tint);border-color:var(--sky)}
+aside{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:14px;align-content:start}
+#group{color:var(--sky);font-weight:600}
+#question{font-size:19px;line-height:1.45}
+#answer{display:grid;gap:4px}
+#answer button{display:block;width:100%;min-height:44px;padding:8px 12px;text-align:left}
+#basis h3{font-size:15px;color:var(--mute);font-weight:600}
+#basis a{display:inline-block;padding:4px 0;font:15px "IBM Plex Mono",Menlo,Consolas,monospace;color:var(--sky)}
+#keys{display:flex;gap:8px}
+#keys button{flex:1;min-height:44px;font-weight:600;background:var(--tint);border-color:var(--line)}
+.small{font-size:14px;color:var(--mute)}
+[hidden]{display:none!important}
+@media(max-width:999px){main{grid-template-columns:minmax(0,1fr)}#film{display:contents}#chapters{order:1;margin-top:0}#missing{margin-top:0}}
+@media(max-width:620px){header,main{padding-inline:16px}header h1{width:100%}#links{margin-left:-10px}#chapters div div{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><h1>B2-2 Git 협업 평가 답변 영상</h1><nav id="links" aria-label="관련 링크"><a href="../player/index.html">시연 재생기</a><a href="../video/index.html">가이드 영상</a><a href="https://github.com/newids/codyssey-b2-2" target="_blank" rel="noopener" aria-label="GitHub 저장소" title="GitHub 저장소"><svg viewBox="0 0 16 16" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a></nav></header>
+<main>
+<div id="film">
+<video id="video" controls playsinline preload="metadata" aria-label="평가 질문 22개와 답변을 차례로 설명하는 영상">
+<source src="evaluation.mp4" type="video/mp4">
+<source id="online" src="https://newids.github.io/codyssey-b2-2/evaluation/evaluation.mp4" type="video/mp4">
+</video>
+<p id="missing" role="status" hidden>영상을 불러오지 못했습니다. 저장소에서 열었다면 <code>python3 -m demo.evaluation.record_evaluation</code>로 먼저 녹화하세요. 질문과 답변은 글로 읽을 수 있습니다.</p>
+<nav id="chapters" aria-label="평가 질문으로 이동"></nav>
+</div>
+<aside aria-label="질문과 답변"><p id="group"></p><h2 id="question"></h2><ul id="answer"></ul><div id="basis"></div><div id="keys"><button id="prev">이전 질문</button><button id="next">다음 질문</button></div><p class="small">답변을 누르면 그 대목부터 재생합니다. 나레이션은 AI 합성 음성입니다.</p></aside>
+</main>
+<script>
+{
+const SCENES=[{"id":"intro","name":"시작","group":"","question":"","start":0,"lines":[[2.2,"평가 질문 22개에 저장소 기록으로 답합니다."]],"basis":[]},{"id":"1-1","name":"저장소와 권한","group":"수행 결과","question":"(옵션 A/B) 저장소가 팀 단위로 1개이며, 팀원이 협업 가능한 권한으로 참여했는가?","start":7.218,"lines":[[5.3,"팀 저장소는 하나입니다. 개인 저장소에 팀원을 초대했습니다(옵션 B)."],[9.627,"팀장은 Admin, 팀원 두 명은 Write 권한입니다."],[13.042,"세 사람 모두 자기 PR을 이 저장소에 병합했습니다."]],"basis":["SUBMISSION.md","README.md","demo/evaluation/facts.json"]},{"id":"1-2","name":"main 보호","group":"수행 결과","question":"main 브랜치에 Branch Protection이 설정되어 있고, 직접 push 없이 PR로만 병합되었는가?","start":25.12,"lines":[[6.167,"PR 필수, 승인 1명, 관리자 포함, 강제 푸시 금지로 설정했습니다."],[10.66,"main에는 첫 커밋 뒤로 PR 병합 커밋 16개만 이어집니다."],[15.416,"팀 작업 PR 14개는 모두 다른 팀원이 승인했습니다."],[19.537,"환경 준비 #1과 시연 자료 #29는 승인 없이 병합했습니다."]],"basis":["scripts/setup_github.sh","docs/git-log-graph.txt","demo/evaluation/facts.json"]},{"id":"1-3","name":"이슈 연동","group":"수행 결과","question":"각 PR이 이슈와 연동되어 있으며(예: Closes #n), 추적 가능한가?","start":50.082,"lines":[[4.9,"팀 PR 14개 중 13개가 이슈를 가리킵니다."],[8.406,"본문의 Closes #n 덕분에 병합하면 이슈가 닫힙니다."],[12.165,"아이디 오타를 고친 #27은 Refs로만 적어 연결되지 않았습니다."]],"basis":["SUBMISSION.md","demo/github.json"]},{"id":"1-4","name":"팀원별 PR","group":"수행 결과","question":"팀원별로 PR 2개 이상이 병합되어 있고, 팀원별 PR 링크를 SUBMISSION.md 에서 확인할 수 있는가?","start":67.598,"lines":[[6.233,"병합한 PR은 팀장 5개, 팀원1 4개, 팀원2 5개입니다."],[11.55,"SUBMISSION.md의 팀원별 표에 링크가 있습니다."],[14.719,"#26과 #27은 아직 표에 없어서 채워야 합니다."]],"basis":["SUBMISSION.md","demo/github.json"]},{"id":"1-5","name":"리뷰와 반영","group":"수행 결과","question":"팀원별로 리뷰 2개 이상이 존재하고, 각 팀원이 최소 1회는 본인 PR에서 리뷰를 반영했는가?","start":87.54,"lines":[[5.567,"팀장 5개, 팀원1 3개, 팀원2 6개의 PR을 리뷰했습니다."],[10.502,"받은 지적도 각자 고쳤습니다. 팀장은 빈 목록의 평균을 막았습니다."],[15.243,"팀원1은 너무 긴 결과를, 팀원2는 음수 크기를 막았습니다."]],"basis":["SUBMISSION.md","demo/github.json","src/toolkit/math_utils.py","src/toolkit/string_utils.py","src/toolkit/list_utils.py"]},{"id":"1-6","name":"충돌 기록","group":"수행 결과","question":"충돌 해결 기록이 최소 2회 존재하며, 그 중 1회는 비자영 충돌 기준을 충족하는가?","start":108.542,"lines":[[5.233,"충돌 기록은 2건이고, 둘 다 비자명 기준에 듭니다."],[8.785,"#1은 두 사람이 같은 줄을 서로 다르게 고쳤습니다."],[12.894,"#2는 폴더 이름 변경과 내용 수정이 겹쳤습니다."]],"basis":["docs/conflict-resolution.md","mission/spec/B2-2.md"]},{"id":"1-7","name":"트러블슈팅 4종","group":"수행 결과","question":"트러블슈팅 4종(amend/reset/revert/stash)이 모두 수행되었고, 팀원별로 최소 1개 시나리오 기록에 참여했는가?","start":126.292,"lines":[[6.9,"amend, reset, revert, stash를 모두 수행하고 기록했습니다."],[11.265,"세 사람이 하나 이상 맡고, 서로의 기록을 검토했습니다."],[15.295,"amend 기록에는 '작성 예정' 문구가 남아 있어 다듬어야 합니다."]],"basis":["docs/troubleshooting-log.md"]},{"id":"1-8","name":"문서 3종","group":"수행 결과","question":"docs/CONTRIBUTING.md, docs/conflict-resolution.md, docs/troubleshooting-log.md 가 존재하고 템플릿 수준의 구조를 갖추었는가?","start":147.137,"lines":[[9.033,"문서 3개가 docs 폴더에 있습니다."],[11.849,"기여 가이드는 8개 절, 충돌 기록은 두 건 모두 같은 6칸입니다."],[16.84,"트러블슈팅은 3개가 같은 제목을 쓰고, amend만 제목이 없습니다."]],"basis":["docs/CONTRIBUTING.md","docs/conflict-resolution.md","docs/troubleshooting-log.md"]},{"id":"2-1","name":"작업 단위 기준","group":"우리 팀의 방법","question":"브랜치 전략을 \"작업 단위\"로 나누는 기준을 어떻게 정했는지 설명할 수 있는가?","start":169.874,"lines":[[5.033,"작업, 이슈, 브랜치, PR을 하나씩 맞추고 세 가지를 확인합니다."],[10.295,"첫째, 목적이 하나라 PR 제목을 한 줄로 쓸 수 있어야 합니다."],[14.802,"둘째, 혼자 병합돼도 main이 깨지지 않아야 합니다."],[18.354,"셋째, 한 번에 리뷰할 수 있는 크기여야 합니다."],[21.354,"그래서 폴더 이름 변경은 기능과 섞지 않고 PR #23으로 냈습니다."]],"basis":["docs/CONTRIBUTING.md"]},{"id":"2-2","name":"PR 본문 규칙","group":"우리 팀의 방법","question":"PR 본문에 What/Why/How와 이슈 연동 정보를 일관되게 남기기 위해 어떤 규칙/도구(템플릿 등)를 썼는지 설명할 수 있는가?","start":196.465,"lines":[[7.033,"PR을 열면 템플릿이 이슈, What, Why, How 칸을 채워 둡니다."],[12.094,"이슈 템플릿에는 할 일과 완료 조건을 먼저 적습니다."],[16.171,"점검 도구로 보면 What, Why, How는 14개 모두 있습니다."],[20.47,"이슈 연동은 #27만 빠졌습니다."]],"basis":[".github/PULL_REQUEST_TEMPLATE.md",".github/ISSUE_TEMPLATE/task.md","tools/check_progress.py"]},{"id":"2-3","name":"리뷰 품질 기준","group":"우리 팀의 방법","question":"리뷰 코멘트가 \"LGTM\"에 그치지 않도록 팀에서 적용한 최소 품질 기준과 운영 방법을 설명할 수 있는가?","start":220.74,"lines":[[6.033,"모든 PR에 실질 코멘트를 1개 이상 남기는 것이 기준입니다."],[10.663,"파일과 줄을 근거로 질문, 대안, 리스크, 개선을 적습니다."],[15.908,"작성자는 답글을 달고, 대화를 모두 해결해야 병합할 수 있습니다."],[20.447,"점검 도구는 14개 중 13개를 통과시켰지만, #23과 #27은 승인 인사뿐입니다."]],"basis":["docs/CONTRIBUTING.md",".github/CODEOWNERS","tools/check_progress.py","demo/github.json"]},{"id":"2-4","name":"충돌 대응 흐름","group":"우리 팀의 방법","question":"충돌 발생 시, 팀이 어떤 흐름(공유→해결→기록)으로 대응했는지 설명할 수 있는가?","start":247.949,"lines":[[5.167,"공유: 파일과 상대 PR을 알리고, 마커를 먼저 저장합니다."],[10.1,"해결: 최신 main을 내 브랜치에 merge하고 의도를 맞춥니다."],[15.346,"기록: 마커, 해결 과정, 배운 점을 문서에 남깁니다."],[19.871,"확인: 리뷰어가 해결 결과를 보고 승인합니다."]],"basis":["docs/CONTRIBUTING.md","docs/conflict-resolution.md"]},{"id":"2-5","name":"재현 가능한 로그","group":"우리 팀의 방법","question":"트러블슈팅 로그를 \"재현 가능\"하게 만들기 위해 어떤 항목(상황/절차/결과/주의점)은 고정했는지 설명할 수 있는가?","start":272.013,"lines":[[6.367,"참여자, 상황, 절차, 결과, 이유, 관련 PR을 고정했습니다."],[11.23,"상황에는 push 여부를 적습니다. 그에 따라 방법이 달라집니다."],[15.956,"절차에는 실제 명령과 출력을 남깁니다."],[18.896,"스크립트로 임시 저장소에서 같은 명령을 연습할 수 있습니다."]],"basis":["docs/troubleshooting-log.md","scripts/demo_troubleshooting.sh"]},{"id":"3-1","name":"배포 가능한 main","group":"그렇게 하는 이유","question":"GitHub Flow에서 main을 \"항상 배포 가능 상태\"로 유지해야 하는 이유를 설명할 수 있는가?","start":296.249,"lines":[[5.9,"모든 작업 브랜치가 main에서 출발합니다."],[9.188,"main이 깨지면 새 작업도 깨진 상태에서 시작합니다."],[13.074,"늘 통과하는 상태라면 원인은 방금 병합한 PR로 좁혀집니다."],[17.78,"우리 기준은 모든 테스트가 통과하는 상태입니다."]],"basis":["docs/CONTRIBUTING.md","tests"]},{"id":"3-2","name":"PR과 승인","group":"그렇게 하는 이유","question":"main에 직접 push하지 않고 PR + 승인으로 병합하는 이유(품질/책임/추적성)를 설명할 수 있는가?","start":318.407,"lines":[[6.033,"품질: 유틸 PR 3개 모두 리뷰에서 빠진 검증을 찾았습니다."],[11.346,"책임: 만든 사람과 승인한 사람이 기록에 남습니다."],[15.942,"추적성: 바꾼 이유와 논의가 PR 한곳에 모입니다."]],"basis":["docs/CONTRIBUTING.md","demo/github.json"]},{"id":"3-3","name":"이슈와 PR","group":"그렇게 하는 이유","question":"이슈-PR 연동을 하는 이유(추적성/커뮤니케이션/자동화)를 설명할 수 있는가?","start":339.737,"lines":[[4.967,"추적성: 코드 한 줄에서 커밋, PR, 이슈까지 거슬러 갑니다."],[10.364,"커뮤니케이션: 이슈 목록으로 누가 무엇을 하는지 압니다."],[15.041,"자동화: PR을 병합하면 이슈가 저절로 닫힙니다."]],"basis":["src/toolkit/math_utils.py","SUBMISSION.md","demo/github.json"]},{"id":"3-4","name":"reset 대신 revert","group":"그렇게 하는 이유","question":"원격에 push된 커밋을 되돌릴 때 reset 대신 revert를 선택해야 하는 이유를 설명할 수 있는가?","start":360.121,"lines":[[6.033,"reset은 공유된 커밋을 빼서 팀원의 기록과 어긋납니다."],[10.199,"revert는 취소하는 새 커밋을 더해 기록을 지킵니다."],[13.751,"우리는 35c474e를 d06eb56으로 되돌리고 PR #25로 합쳤습니다."]],"basis":["docs/troubleshooting-log.md"]},{"id":"3-5","name":"충돌 마커와 기준","group":"그렇게 하는 이유","question":"충돌 마커(<<<<<<<, =======, >>>>>>>)의 의미와, 비자영 충돌을 해결할 때 고려한 의사결정 기준을 설명할 수 있는가?","start":378.95,"lines":[[7.167,"위쪽은 내 브랜치, 아래쪽은 들어오는 main의 내용입니다."],[11.567,"먼저 상대의 의도를 묻고, 양립하면 둘 다 살립니다."],[15.158,"양립하지 않으면 팀 규칙과 이슈의 완료 조건으로 고릅니다."],[19.564,"표시가 없는 파일도 grep과 테스트로 확인합니다."]],"basis":["docs/conflict-resolution.md"]},{"id":"4-1","name":"긴급 핫픽스","group":"만약 이런 일이 생기면","question":"만약 main에 긴급 핫픽스가 필요하다면, GitHub Flow에서 어떤 순서로 처리할지(브랜치/PR/리뷰/배포) 설명할 수 있는가?","start":403.651,"lines":[[7.033,"이슈로 알리고, 최신 main에서 feature 브랜치를 만듭니다."],[10.548,"최소한만 고치고, 문제를 재현하는 테스트와 함께 PR을 엽니다."],[14.752,"리뷰어 1명이 바로 승인하면 병합하고, 테스트한 뒤 배포합니다."],[19.063,"아직 핫픽스를 낸 적은 없어서, 규칙으로 정한 순서입니다."]],"basis":["docs/CONTRIBUTING.md"]},{"id":"4-2","name":"의미 없는 커밋 메시지","group":"만약 이런 일이 생기면","question":"만약 팀원이 실수로 \"의미없는 커밋 메시지\"를 여러 개 push했다면, 협업 중단 없이 개선하는 방법을 설명할 수 있는가?","start":428.136,"lines":[[6.633,"main에 있거나 리뷰 중이면 커밋은 두고 PR 본문으로 보완합니다."],[11.601,"혼자 쓰는 리뷰 전 브랜치라면 알린 뒤 rebase -i로 고칩니다."],[16.393,"commit-msg 훅을 켜 두면 이런 메시지를 커밋할 때 막아 줍니다."]],"basis":["docs/CONTRIBUTING.md","tools/commit_lint.py",".githooks/commit-msg"]},{"id":"4-3","name":"반복되는 충돌","group":"만약 이런 일이 생기면","question":"만약 충돌이 반복적으로 발생한다면(같은 파일/같은 영역), 원인 분석과 예방 방안을 제시할 수 있는가?","start":450.102,"lines":[[5.9,"충돌 기록과 git log로 누가 어디를 언제 고쳤는지 봅니다."],[10.316,"원인은 보통 넷이고, 원인마다 예방법이 다릅니다."],[14.342,"담당을 나누고 작업을 작게 해서 main을 자주 합칩니다."],[18.485,"넓은 변경은 먼저 알리고, 겹치는 PR은 순서를 정합니다."]],"basis":["docs/CONTRIBUTING.md","docs/conflict-resolution.md",".github/CODEOWNERS"]},{"id":"4-4","name":"리베이스의 위험","group":"만약 이런 일이 생기면","question":"(보너스 수행 시) 왜 리베이스가 히스토리를 깨끗하게 만들지만 협업에서는 위험할 수 있는지, 안전 수칙을 포함해 설명할 수 있는가?","start":474.036,"lines":[[6.967,"커밋을 새로 쌓아 기록이 짧고 깔끔해집니다. 3개를 2개로 줄였습니다."],[12.735,"대신 해시가 바뀝니다. 손대지 않은 커밋도 바뀌었습니다."],[16.855,"같은 브랜치를 받은 팀원과 어긋나고 강제 푸시가 필요합니다."],[21.768,"push 전 개인 브랜치에서만, 백업을 만들고 합니다."]],"basis":["docs/history-cleanup.md","docs/CONTRIBUTING.md"]},{"id":"outro","name":"마무리","group":"","question":"","start":500.321,"lines":[[0.8,"답변의 근거는 모두 저장소에 있습니다."]],"basis":[]}];
+const REPO='https://github.com/newids/codyssey-b2-2/blob/main/',$=id=>document.getElementById(id),video=$('video');
+const esc=v=>v.replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
+const questions=SCENES.filter(s=>s.question),groups=[...new Set(questions.map(s=>s.id[0]))];
+let shown=-1,wanted=null;
+$('chapters').innerHTML=groups.map(g=>{const mine=questions.filter(s=>s.id[0]===g);
+  return `<div><h3>항목 ${g} ${mine[0].group}</h3><div>${mine.map(s=>`<button data-id="${s.id}" title="${esc(s.question)}"><b>${s.id}</b>${esc(s.name)}</button>`).join('')}</div></div>`}).join('');
+const chapterButtons=[...$('chapters').querySelectorAll('button')];
+/* 오른쪽의 질문, 답변, 근거 파일 */
+function describe(i){
+  if(i===shown)return;
+  shown=i;const s=SCENES[i];
+  $('group').textContent=s.question?`항목 ${s.id}`:s.name;$('question').textContent=s.question||'평가 질문 22개와 답변';
+  $('answer').innerHTML=s.lines.map(([at,line])=>`<li><button data-at="${s.start+at}">${esc(line)}</button></li>`).join('');
+  $('basis').innerHTML=s.basis.length?`<h3>근거</h3><ul>${s.basis.map(p=>`<li><a href="${REPO}${encodeURI(p)}">${esc(p)}</a></li>`).join('')}</ul>`:'';
+  chapterButtons.forEach(b=>b.setAttribute('aria-current',b.dataset.id===s.id));
+}
+function sync(){
+  const now=wanted??video.currentTime,i=Math.max(0,SCENES.findLastIndex(s=>s.start<=now+.01));describe(i);
+  const line=SCENES[i].lines.filter(l=>SCENES[i].start+l[0]<=now+.01).length-1;
+  [...$('answer').querySelectorAll('button')].forEach((b,k)=>b.setAttribute('aria-current',k===line));
+}
+/* 영상 정보를 아직 못 읽었으면 읽은 다음에 옮긴다 */
+function seek(at,play=true){
+  wanted=at;sync();
+  if(play)video.scrollIntoView({block:'nearest'});
+  const move=()=>{video.currentTime=at;wanted=null;if(play)video.play().catch(e=>{if(e.name!=='NotAllowedError'&&e.name!=='AbortError')throw e})};
+  video.readyState?move():video.addEventListener('loadedmetadata',move,{once:true});
+}
+/* 장면이 바뀌는 동안(0.35초)에는 앞 화면이 보이므로 그 뒤로, 말이 시작되기 전으로 옮긴다 */
+const ENTER=.4,enter=s=>s.start+(s.start&&ENTER);
+const sceneOf=id=>SCENES.find(s=>s.id===id);
+const step=d=>seek(enter(SCENES[Math.max(0,Math.min(SCENES.length-1,shown+d))]));
+$('chapters').onclick=e=>{const b=e.target.closest('button');if(b)seek(enter(sceneOf(b.dataset.id)))};
+$('answer').onclick=e=>{const b=e.target.closest('button');if(b)seek(+b.dataset.at)};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+video.ontimeupdate=video.onseeking=sync;
+$('online').onerror=()=>{$('missing').hidden=false};
+/* 주소 끝에 #3-2처럼 붙이면 그 질문에서 시작한다 */
+const linked=()=>{const s=sceneOf(location.hash.slice(1));if(s)seek(enter(s),false)};
+addEventListener('hashchange',linked);sync();linked();
+}
+</script>
+</body>
+</html>

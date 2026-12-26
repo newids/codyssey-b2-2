@@ -8,3 +8,4 @@ __pycache__/
 
 # 영상은 배포할 때 GitHub Actions가 녹화한다 (.github/workflows/pages.yml)
 demo/video/*.mp4
+demo/evaluation/*.mp4
