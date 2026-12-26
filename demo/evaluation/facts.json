@@ -1,0 +1,129 @@
+{
+ "checked": "2026-12-27",
+ "roles": {
+  "newids": "admin",
+  "hyun02063185-AX-beginner": "write",
+  "ellysuh22": "write"
+ },
+ "merge": {
+  "merge_commit": true,
+  "squash_merge": false,
+  "rebase_merge": false
+ },
+ "history": [
+  [
+   "6dbf740",
+   "Initial commit"
+  ],
+  [
+   "0936886",
+   "Merge pull request #1 from newids/claude/dreamy-thompson-s397oh"
+  ],
+  [
+   "b0deac0",
+   "Merge pull request #10 from newids/feature/leader-team-setup"
+  ],
+  [
+   "bca10ab",
+   "Merge pull request #15 from newids/feature/leader-contributing-strategy"
+  ],
+  [
+   "ae69308",
+   "Merge pull request #16 from newids/feature/member1-contributing-branch-commit"
+  ],
+  [
+   "a3cad03",
+   "Merge pull request #17 from newids/feature/member2-contributing-pr-review"
+  ],
+  [
+   "d9883f6",
+   "Merge pull request #18 from newids/feature/member2-conflict-log"
+  ],
+  [
+   "78e715b",
+   "Merge pull request #19 from newids/feature/leader-math-utils"
+  ],
+  [
+   "3a67afc",
+   "Merge pull request #20 from newids/feature/member1-string-utils"
+  ],
+  [
+   "48dccfa",
+   "Merge pull request #21 from newids/feature/member2-list-utils"
+  ],
+  [
+   "606ac56",
+   "Merge pull request #23 from newids/feature/leader-rename-utils-package"
+  ],
+  [
+   "1145c9f",
+   "Merge pull request #22 from newids/feature/member1-string-utils-snake-case"
+  ],
+  [
+   "9a48cf7",
+   "Merge pull request #24 from newids/feature/member2-date-utils"
+  ],
+  [
+   "72bfad1",
+   "Merge pull request #25 from newids/feature/member2-revert-day-first-format"
+  ],
+  [
+   "4f203b0",
+   "Merge pull request #26 from newids/feature/member1-submission-index"
+  ],
+  [
+   "8276d27",
+   "Merge pull request #27 from newids/feature/leader-fix-github-id"
+  ],
+  [
+   "42341fe",
+   "Merge pull request #29 from newids/feature/leader-demo-walkthrough"
+  ]
+ ],
+ "approved": {
+  "1": [],
+  "10": [
+   "hyun02063185-AX-beginner"
+  ],
+  "15": [
+   "hyun02063185-AX-beginner"
+  ],
+  "16": [
+   "ellysuh22"
+  ],
+  "17": [
+   "newids"
+  ],
+  "18": [
+   "newids"
+  ],
+  "19": [
+   "hyun02063185-AX-beginner"
+  ],
+  "20": [
+   "ellysuh22"
+  ],
+  "21": [
+   "newids"
+  ],
+  "22": [
+   "ellysuh22"
+  ],
+  "23": [
+   "ellysuh22"
+  ],
+  "24": [
+   "newids"
+  ],
+  "25": [
+   "newids"
+  ],
+  "26": [
+   "ellysuh22"
+  ],
+  "27": [
+   "ellysuh22"
+  ],
+  "29": []
+ }
+}

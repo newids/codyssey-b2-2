@@ -62,10 +62,16 @@ tools/         커밋 메시지 검사기, 진행 상황 점검기
 docs/          협업 문서 3종 + 히스토리 증빙
 team/          팀 구성과 역할
 scripts/       저장소 설정, 시연, 예행연습 스크립트
-demo/          평가용 시연 재생기, 미션 과정 모션 그래픽 (demo/README.md)
+demo/          평가용 시연 재생기, 가이드 영상, 평가 답변 영상 (demo/README.md)
 mission/       미션 수행 자료 (가이드, 학습 자료, 평가 준비물, 답변서, 실습 재료)
 .github/       PR·이슈 템플릿, CODEOWNERS
 ```
+
+## 시연 자료
+
+- [시연 재생기](https://newids.github.io/codyssey-b2-2/): 시연 대본을 명령 하나씩 재생한다
+- [가이드 영상](https://newids.github.io/codyssey-b2-2/video/): 미션 수행 과정과 결과 (2분 10초)
+- [평가 답변 영상](https://newids.github.io/codyssey-b2-2/evaluation/): 평가 질문 22개와 답변 (8분 27초). 질문별로 골라 볼 수 있다
 
 ## 제출물
 
