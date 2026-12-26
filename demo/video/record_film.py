@@ -30,31 +30,31 @@ GRAB = """([first, count, fps]) => Array.from({length: count}, (_, i) => {
 COLOR = ["-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709"]
 
 
-def open_page(playwright):
+def open_page(playwright, address: str = PAGE):
     page = playwright.chromium.launch().new_page()
-    page.goto(PAGE)
+    page.goto(address)
     page.evaluate("film.ready")
     if not page.evaluate("[...document.fonts].some(f => f.status === 'loaded')"):
         raise RuntimeError("글꼴을 불러오지 못했습니다. 인터넷 연결을 확인하세요.")
     return page
 
 
-def read_film() -> dict:
+def read_film(address: str = PAGE) -> dict:
     """소리를 만들 때 필요한 장면 시각, 효과음 목록, 길이를 읽는다."""
     with sync_playwright() as playwright:
-        page = open_page(playwright)
-        film = page.evaluate("({duration: film.duration, cues: film.cues, finale: film.finale, scenes: film.scenes.map(({name, at}) => ({name, at}))})")
+        page = open_page(playwright, address)
+        film = page.evaluate("({duration: film.duration, cues: film.cues, finale: film.finale, scenes: film.scenes.map(({id, name, at, start}) => ({id, name, at, start}))})")
         page.context.browser.close()
     return film
 
 
-def record(job: Tuple[int, int, str]) -> str:
-    first, last, path = job
+def record(job: Tuple[int, int, str, str]) -> str:
+    first, last, path, address = job
     command = ["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "mjpeg", "-r", str(FPS), "-i", "-",
                *COLOR, "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-threads", "2", path]
     encoder = subprocess.Popen(command, stdin=subprocess.PIPE)
     with sync_playwright() as playwright:
-        page = open_page(playwright)
+        page = open_page(playwright, address)
         for start in range(first, last, BATCH):
             for frame in page.evaluate(GRAB, [start, min(BATCH, last - start), FPS]):
                 encoder.stdin.write(base64.b64decode(frame))
@@ -65,16 +65,25 @@ def record(job: Tuple[int, int, str]) -> str:
     return path
 
 
-def record_picture(total: int, root: pathlib.Path) -> pathlib.Path:
+def record_picture(total: int, root: pathlib.Path, address: str = PAGE) -> pathlib.Path:
     """구간을 나눠 녹화하고 소리 없는 영상 하나로 이어 붙인다."""
     edges = [total * i // WORKERS for i in range(WORKERS + 1)]
-    jobs = [(edges[i], edges[i + 1], str(root / f"{i}.mp4")) for i in range(WORKERS)]
+    jobs = [(edges[i], edges[i + 1], str(root / f"{i}.mp4"), address) for i in range(WORKERS)]
     with ProcessPoolExecutor(WORKERS) as pool:
         parts = list(pool.map(record, jobs))
     listing, picture = root / "list.txt", root / "picture.mp4"
     listing.write_text("".join(f"file '{part}'\n" for part in parts), encoding="utf-8")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(listing), "-c", "copy", str(picture)], check=True)
     return picture
+
+
+def combine(picture: pathlib.Path, sound: pathlib.Path, target: pathlib.Path) -> None:
+    """영상과 소리를 다시 인코딩하지 않고 합쳐 target에 놓는다."""
+    with tempfile.TemporaryDirectory() as folder:
+        result = pathlib.Path(folder, "result.mp4")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(picture), "-i", str(sound), "-map", "0:v", "-map", "1:a",
+                        "-c", "copy", "-movflags", "+faststart", str(result)], check=True)
+        shutil.move(str(result), target)
 
 
 def main() -> int:
@@ -84,10 +93,7 @@ def main() -> int:
     with tempfile.TemporaryDirectory() as folder:
         root = pathlib.Path(folder)
         picture = TARGET if "--audio" in sys.argv[1:] else record_picture(total, root)
-        result = root / "result.mp4"
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(picture), "-i", str(SOUND), "-map", "0:v", "-map", "1:a",
-                        "-c", "copy", "-movflags", "+faststart", str(result)], check=True)
-        shutil.move(str(result), TARGET)
+        combine(picture, SOUND, TARGET)
     print(f"{TARGET}: {total}프레임, {TARGET.stat().st_size:,} bytes")
     return 0
 
